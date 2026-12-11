@@ -9,7 +9,7 @@
   <!-- ============================================================
        เว็บไซต์กลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา (Standalone)
        - ไฟล์ HTML เดียว จบในตัว นำขึ้น Hosting ใดก็ได้ (GitHub Pages / Netlify / Vercel)
-       - ข้อมูลข่าว/ความคิดเห็นทั้งหมดดึงจาก Google Apps Script (Google Sheets + Drive) แบบเรียลไทม์
+       - ข้อมูลข่าว/ความคิดเห็นทั้งหมดดึงจากระบบกลางของหน่วยงาน แบบเรียลไทม์
        - *** จุดเดียวที่ต้องแก้เมื่อย้าย Apps Script คือตัวแปร EXEC_URL ด้านล่าง ***
        - ข้อจำเป็น: Apps Script ต้อง Deploy แบบ "Anyone" มิฉะนั้นผู้เข้าชมจะดึงข้อมูลไม่ได้
        ============================================================ -->
@@ -223,12 +223,6 @@
       
       <div class="flex items-center space-x-1.5 md:space-x-2 flex-shrink-0">
         
-        <button onclick="openManualModal()" title="เปิดคู่มือการใช้งานเว็บไซต์" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200/80 rounded-xl text-xs font-medium transition">
-          <i class="fa-solid fa-book-open text-xs"></i>
-          <span>คู่มือใช้งาน</span>
-        </button>
-
-        
         <button onclick="toggleFullScreen()" title="ขยายเต็มหน้าจอ" class="p-2 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition">
           <i id="fullscreenIcon" class="fa-solid fa-expand text-base"></i>
         </button>
@@ -236,12 +230,6 @@
         
         <button id="refreshBtn" onclick="loadPosts()" title="รีเฟรชข้อมูลข่าว" class="p-2 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition">
           <i class="fa-solid fa-rotate-right text-base"></i>
-        </button>
-
-        
-        <button onclick="openPostModal()" class="px-3.5 py-2 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 active:scale-95 text-white font-medium text-xs md:text-sm rounded-xl shadow-sm hover:shadow transition flex items-center space-x-1.5">
-          <i class="fa-solid fa-plus text-xs"></i>
-          <span class="hidden xs:inline">สร้างโพสต์</span>
         </button>
       </div>
     </div>
@@ -312,7 +300,7 @@
           
           <div id="loadingIndicator" class="flex flex-col items-center justify-center py-12 text-pink-400 bg-white rounded-2xl border border-pink-200/80 w-full hidden">
             <div class="w-9 h-9 border-3 border-pink-200 border-t-pink-600 rounded-full animate-spin mb-3"></div>
-            <p class="text-xs font-medium text-pink-700/70">กำลังเชื่อมต่อข้อมูลจาก Google Sheet...</p>
+            <p class="text-xs font-medium text-pink-700/70">กำลังเชื่อมต่อข้อมูลข่าวสาร...</p>
           </div>
 
           
@@ -338,7 +326,7 @@
       </div>
 
       
-      <aside id="sidebar-section" class="space-y-3 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-100px)] lg:overflow-y-auto custom-scrollbar w-full pr-0.5">
+      <aside id="sidebar-section" class="space-y-3 lg:sticky lg:top-[126px] lg:max-h-[calc(100dvh-140px)] lg:overflow-y-auto custom-scrollbar w-full pr-0.5">
         
         
         <section id="view-calendar" class="bg-white/95 rounded-2xl p-3 border border-pink-200/70 shadow-sm w-full scroll-mt-24">
@@ -360,7 +348,7 @@
           </div>
 
           <div class="w-full rounded-xl overflow-hidden border border-pink-100 bg-pink-50/30">
-            <iframe id="googleCalendarFrame" src="https://calendar.google.com/calendar/embed?src=573e25e2e4a576929780b833e4ac5ce15d566f35bfa43116b5ca5fddf86df5aa%40group.calendar.google.com&amp;ctz=Asia%2FBangkok&amp;color=%23f691b2&amp;mode=AGENDA&amp;showTitle=0&amp;showNav=1&amp;showDate=1&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0" class="w-full border-0 h-[310px] sm:h-[340px]" frameborder="0" scrolling="auto" loading="lazy">
+            <iframe id="googleCalendarFrame" src="https://calendar.google.com/calendar/embed?src=573e25e2e4a576929780b833e4ac5ce15d566f35bfa43116b5ca5fddf86df5aa%40group.calendar.google.com&amp;ctz=Asia%2FBangkok&amp;color=%23f691b2&amp;mode=AGENDA&amp;showTitle=0&amp;showNav=1&amp;showDate=1&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0" class="w-full border-0 h-[220px] sm:h-[250px]" frameborder="0" scrolling="auto" loading="lazy">
             </iframe>
           </div>
         </section>
@@ -471,12 +459,19 @@
           </div>
         </div>
 
-        
-        <div class="bg-gradient-to-br from-pink-700 via-rose-700 to-pink-900 rounded-2xl p-3.5 text-white shadow-sm space-y-2 w-full">
-          <div class="text-[11px] font-semibold text-pink-200 uppercase tracking-wider">บริการด่วนพิเศษ</div>
-          
-          <a href="http://172.30.20.238/ClaimNONSILA/index.php" target="_blank" class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
-            <div class="w-8 h-8 rounded-lg bg-rose-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+      </aside>
+
+    </div>
+
+    
+    <!-- ================= บริการด่วนพิเศษ (ล่างสุดของหน้า) ================= -->
+    <section id="quick-services" class="w-full mt-5">
+      <div class="bg-gradient-to-br from-pink-700 via-rose-700 to-pink-900 rounded-2xl p-4 text-white shadow-sm w-full">
+        <div class="text-[11px] font-semibold text-pink-200 uppercase tracking-wider mb-2.5">บริการด่วนพิเศษ</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+
+          <a href="http://172.30.20.238/ClaimNONSILA/index.php" target="_blank" class="flex items-center space-x-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
+            <div class="w-9 h-9 rounded-lg bg-rose-500 flex items-center justify-center text-white text-sm flex-shrink-0">
               <i class="fa-solid fa-stethoscope"></i>
             </div>
             <div class="overflow-hidden">
@@ -485,8 +480,8 @@
             </div>
           </a>
 
-          <a href="https://script.google.com/macros/s/AKfycbyFSG9CsgG3EhKmI7z8s2qh1-3EIcjfcWhqmV3blhGRFzoR4tP6APiBW9dSzyNpdeRvdQ/exec" target="_blank" class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
-            <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+          <a href="https://script.google.com/macros/s/AKfycbyFSG9CsgG3EhKmI7z8s2qh1-3EIcjfcWhqmV3blhGRFzoR4tP6APiBW9dSzyNpdeRvdQ/exec" target="_blank" class="flex items-center space-x-2.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
+            <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-white text-sm flex-shrink-0">
               <i class="fa-solid fa-star"></i>
             </div>
             <div class="overflow-hidden">
@@ -495,33 +490,22 @@
             </div>
           </a>
 
-          <button type="button" onclick="openManualModal()" class="w-full text-left flex items-center space-x-2.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
-            <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white text-xs flex-shrink-0">
-              <i class="fa-solid fa-book-open"></i>
-            </div>
-            <div class="overflow-hidden">
-              <div class="text-xs font-semibold text-white truncate">คู่มือการใช้งานเว็บไซต์</div>
-              <div class="text-[10px] text-pink-100 truncate">เปิดดูเอกสาร PDF ทันที</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="toggleAiChat(true)" class="w-full text-left flex items-center space-x-2.5 p-2 rounded-xl bg-gradient-to-r from-fuchsia-500/40 to-pink-500/40 hover:from-fuchsia-500/60 hover:to-pink-500/60 transition border border-pink-300/40 shadow-sm">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-500 to-pink-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+          <button type="button" onclick="toggleAiChat(true)" class="w-full text-left flex items-center space-x-2.5 p-2.5 rounded-xl bg-gradient-to-r from-fuchsia-500/40 to-pink-500/40 hover:from-fuchsia-500/60 hover:to-pink-500/60 transition border border-pink-300/40 shadow-sm">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-fuchsia-500 to-pink-500 flex items-center justify-center text-white text-sm flex-shrink-0">
               <i class="fa-solid fa-robot"></i>
             </div>
             <div class="overflow-hidden flex-1">
               <div class="text-xs font-semibold text-white truncate flex items-center gap-1.5">
                 <span>ผู้ช่วย AI กลุ่มงาน (Gemini)</span>
-                <span class="bg-emerald-400/20 text-emerald-200 text-[9px] px-1.5 py-0.2 rounded-full border border-emerald-300/30">Ready</span>
+                <span class="bg-emerald-400/20 text-emerald-200 text-[9px] px-1.5 py-0.5 rounded-full border border-emerald-300/30">Ready</span>
               </div>
               <div class="text-[10px] text-pink-100 truncate">ถาม-ตอบ ร่างข่าวด้วย Gemini AI</div>
             </div>
           </button>
+
         </div>
-
-      </aside>
-
-    </div>
+      </div>
+    </section>
   </main>
 
   
@@ -699,7 +683,7 @@
   
   <footer class="mt-auto border-t border-pink-200/80 bg-white/90 py-4 text-center text-xs text-pink-900/70 w-full">
     <p>© 2026 กลุ่มงานบริการด้านปฐมภูมิและองค์รวม โรงพยาบาลโนนศิลา</p>
-    <p class="text-[11px] text-pink-700/60 mt-0.5">ระบบสารสนเทศ Responsive &amp; Full-Width รองรับทุกอุปกรณ์เชื่อมต่อ Google Sheets &amp; Drive Realtime</p>
+    <p class="text-[11px] text-pink-700/60 mt-0.5">ระบบสารสนเทศ Responsive &amp; Full-Width รองรับทุกอุปกรณ์ แสดงผลข้อมูลเรียลไทม์</p>
   </footer>
 
   
@@ -807,7 +791,7 @@
       document.getElementById('loadingIndicator').classList.add('hidden');
       document.getElementById('refreshBtn').querySelector('i').classList.remove('animate-spin');
 
-      rawPosts = posts || [];
+      rawPosts = (posts || []).filter(p => !postHasDeleteMark(p));
       document.getElementById('postCountBadge').innerText = `${rawPosts.length} โพสต์`;
 
       renderPosts(rawPosts);
@@ -821,6 +805,94 @@
     }
 
     
+    /* ========== ระบบกดถูกใจ / ลบโพสต์ (เก็บสถานะผ่านคอมเมนต์แฝงในเซิร์ฟเวอร์ จึงเห็นตรงกันทุกเครื่อง) ========== */
+    const LIKE_MARK = '::♥::';
+    const UNLIKE_MARK = '::x♥x::';
+    const DELETE_MARK = '::DELETE::';
+
+    let myLiked = {};
+    try { myLiked = JSON.parse(localStorage.getItem('myLikedPosts') || '{}'); } catch (e) { myLiked = {}; }
+
+    function isMarkerText(t) {
+      t = String(t || '');
+      return t.indexOf(LIKE_MARK) === 0 || t.indexOf(UNLIKE_MARK) === 0 || t.indexOf(DELETE_MARK) === 0;
+    }
+    function realComments(post) { return (post.comments || []).filter(c => !isMarkerText(c.text)); }
+    function postHasDeleteMark(post) { return (post.comments || []).some(c => String(c.text || '').indexOf(DELETE_MARK) === 0); }
+    function likeCountOf(post) { return (post.comments || []).filter(c => String(c.text || '').indexOf(LIKE_MARK) === 0).length; }
+
+    function likeBtnInner(liked, count) {
+      return `<i class="fa-${liked ? 'solid' : 'regular'} fa-heart text-xs ${liked ? 'text-rose-500' : ''}"></i><span>${count}</span>`;
+    }
+
+    function updateCardStats(postId) {
+      const post = rawPosts.find(p => String(p.id) === String(postId));
+      if (!post) return;
+      const liked = !!myLiked[String(post.id)];
+
+      const likeBtn = document.getElementById('like-btn-' + post.id);
+      if (likeBtn) {
+        likeBtn.innerHTML = likeBtnInner(liked, likeCountOf(post));
+        likeBtn.classList.toggle('text-rose-600', liked);
+        likeBtn.classList.toggle('bg-rose-50', liked);
+        likeBtn.classList.toggle('border-rose-200', liked);
+      }
+
+      const cmt = document.getElementById('card-cmt-' + post.id);
+      if (cmt) cmt.innerText = realComments(post).length;
+
+      if (String(currentDetailPostId) === String(post.id)) {
+        const detailCount = document.getElementById('detailCommentCount');
+        if (detailCount) detailCount.innerText = realComments(post).length;
+        const detailList = document.getElementById('detailCommentsList');
+        if (detailList) detailList.innerHTML = renderCommentsList(realComments(post));
+      }
+    }
+
+    function toggleLike(postId) {
+      const post = rawPosts.find(p => String(p.id) === String(postId));
+      if (!post) return;
+      const author = localStorage.getItem('lastNewsAuthor') || 'ผู้ร่วมงาน';
+      const key = String(post.id);
+      const wasLiked = !!myLiked[key];
+
+      myLiked[key] = !wasLiked;
+      localStorage.setItem('myLikedPosts', JSON.stringify(myLiked));
+      if (!wasLiked) {
+        post.comments = (post.comments || []).concat([{ author: author, text: LIKE_MARK + author, timestamp: 'เมื่อสักครู่' }]);
+      }
+      updateCardStats(post.id);
+
+      const marker = (wasLiked ? UNLIKE_MARK : LIKE_MARK) + author;
+      fetch(EXEC_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'addComment', postId: post.id, author: author, text: marker })
+      }).then(() => refreshCommentsForPost(post.id)).catch(() => {});
+    }
+
+    function deletePost(postId) {
+      const post = rawPosts.find(p => String(p.id) === String(postId));
+      if (!post) return;
+      const check = prompt('⚠️ ยืนยันการลบโพสต์นี้ — โพสต์จะถูกซ่อนจากทุกคน\n\nพิมพ์คำว่า "ลบ" เพื่อยืนยันการลบ');
+      if (!check || check.trim() !== 'ลบ') return;
+
+      const author = localStorage.getItem('lastNewsAuthor') || 'ผู้ร่วมงาน';
+      fetch(EXEC_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'addComment', postId: post.id, author: author, text: DELETE_MARK + ' โดย ' + author })
+      })
+        .then(() => {
+          rawPosts = rawPosts.filter(p => p !== post);
+          const card = document.getElementById('post-' + post.id);
+          if (card) card.remove();
+          if (String(currentDetailPostId) === String(post.id)) closeNewsDetailModal();
+          document.getElementById('postCountBadge').innerText = rawPosts.length + ' โพสต์';
+          if (rawPosts.length === 0) document.getElementById('emptyState').classList.remove('hidden');
+          alert('ลบโพสต์เรียบร้อยแล้ว');
+        })
+        .catch(() => alert('ลบไม่สำเร็จ กรุณาลองอีกครั้ง'));
+    }
+
     function renderPosts(posts) {
       const feed = document.getElementById('postsFeed');
       feed.innerHTML = '';
@@ -879,9 +951,7 @@
         ? `<a href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener noreferrer" title="เปิดลิงก์แนบในข่าว" class="w-10 h-10 rounded-xl border border-pink-200 hover:border-pink-400 hover:bg-pink-50 text-pink-500 hover:text-pink-700 flex items-center justify-center transition flex-shrink-0">
              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
            </a>`
-        : `<button onclick="sharePost('${escapeHtml(post.id)}')" title="คัดลอกลิงก์ข่าว" class="w-10 h-10 rounded-xl border border-pink-200 hover:border-pink-400 hover:bg-pink-50 text-pink-500 hover:text-pink-700 flex items-center justify-center transition flex-shrink-0">
-             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-           </button>`;
+        : '';
 
       card.innerHTML = `
         ${coverHtml}
@@ -903,13 +973,34 @@
           </div>
 
           <!-- ปุ่มด้านล่างการ์ด -->
-          <div class="flex items-center gap-2 pt-1">
-            <button onclick="openNewsDetailModal('${escapeHtml(post.id)}')" class="flex-1 h-10 px-3 bg-pink-50 hover:bg-pink-100 active:scale-[0.99] text-pink-700 font-semibold text-xs rounded-xl transition flex items-center justify-center gap-2">
-              <i class="fa-regular fa-eye text-xs"></i>
-              <span>เปิดอ่านรายละเอียด</span>
-              ${post.commentCount > 0 ? `<span id="card-cmt-${post.id}" class="bg-white/90 text-pink-700 px-1.5 py-0.5 rounded-md text-[10px] border border-pink-100"><i class="fa-regular fa-comment-dots mr-0.5"></i>${post.commentCount}</span>` : ''}
-            </button>
-            ${rightActionHtml}
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center gap-2">
+              <button onclick="openNewsDetailModal('${escapeHtml(post.id)}')" class="flex-1 h-10 px-3 bg-pink-50 hover:bg-pink-100 active:scale-[0.99] text-pink-700 font-semibold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                <i class="fa-regular fa-eye text-xs"></i>
+                <span>เปิดอ่านรายละเอียด</span>
+              </button>
+              ${rightActionHtml}
+            </div>
+
+            <!-- ถูกใจ / คอมเมนต์ / แชร์ / ลบ -->
+            <div class="flex items-center justify-between gap-1 border-t border-pink-100/80 pt-2">
+              <div class="flex items-center gap-1.5">
+                <button id="like-btn-${post.id}" onclick="toggleLike('${escapeHtml(post.id)}')" title="กดถูกใจ" class="h-8 px-2.5 rounded-lg border transition items-center gap-1.5 text-[11px] font-medium flex ${myLiked[String(post.id)] ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-pink-600 border-pink-200/70 hover:bg-pink-50'}">
+                  ${likeBtnInner(!!myLiked[String(post.id)], likeCountOf(post))}
+                </button>
+                <button onclick="openNewsDetailModal('${escapeHtml(post.id)}'); document.getElementById('detailCommentInput')?.focus()" title="แสดงความคิดเห็น" class="h-8 px-2.5 rounded-lg border border-pink-200/70 hover:bg-pink-50 text-pink-600 text-[11px] font-medium flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-comment-dots text-xs"></i>
+                  <span id="card-cmt-${post.id}">${realComments(post).length}</span>
+                </button>
+                <button onclick="sharePost('${escapeHtml(post.id)}')" title="แชร์ข่าวนี้" class="h-8 px-2.5 rounded-lg border border-pink-200/70 hover:bg-pink-50 text-pink-600 text-[11px] font-medium flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-share-nodes text-xs"></i>
+                  <span>แชร์</span>
+                </button>
+              </div>
+              <button onclick="deletePost('${escapeHtml(post.id)}')" title="ลบโพสต์นี้" class="w-8 h-8 rounded-lg border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-300 hover:text-rose-600 flex items-center justify-center transition">
+                <i class="fa-regular fa-trash-can text-xs"></i>
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -944,8 +1035,8 @@
         imagesContainer.classList.add('hidden');
       }
 
-      document.getElementById('detailCommentCount').innerText = (post.comments ? post.comments.length : post.commentCount) || 0;
-      document.getElementById('detailCommentsList').innerHTML = renderCommentsList(post.comments);
+      document.getElementById('detailCommentCount').innerText = realComments(post).length;
+      document.getElementById('detailCommentsList').innerHTML = renderCommentsList(realComments(post));
 
       const commentForm = document.getElementById('detailCommentForm');
       commentForm.onsubmit = (e) => submitDetailComment(e, post.id);
@@ -1039,7 +1130,8 @@
     }
 
     function renderCommentsList(comments) {
-      if (!comments || comments.length === 0) {
+      comments = (comments || []).filter(c => !isMarkerText(c.text));
+      if (comments.length === 0) {
         return `<p class="text-[11px] text-slate-400 italic py-1">ยังไม่มีความคิดเห็น</p>`;
       }
 
@@ -1113,21 +1205,10 @@
       const updateUI = (comments) => {
         const post = rawPosts.find(p => String(p.id) === String(postId));
         if (post) {
-          post.comments = comments;
-          post.commentCount = comments.length;
+          post.comments = comments || [];
+          post.commentCount = realComments(post).length;
         }
-
-        if (String(currentDetailPostId) === String(postId)) {
-          const detailList = document.getElementById('detailCommentsList');
-          if (detailList) detailList.innerHTML = renderCommentsList(comments);
-          const detailCount = document.getElementById('detailCommentCount');
-          if (detailCount) detailCount.innerText = comments.length;
-        }
-
-        const cardCmt = document.getElementById(`card-cmt-${postId}`);
-        if (cardCmt) {
-          cardCmt.innerHTML = `<i class="fa-regular fa-comment-dots mr-0.5"></i>${comments.length}`;
-        }
+        updateCardStats(postId);
       };
 
       if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
@@ -1217,8 +1298,8 @@
 
       progressBar.style.width = '45%';
       progressText.innerText = selectedImagesBase64.length > 0 
-        ? `กำลังอัปโหลด ${selectedImagesBase64.length} ภาพสู่ Google Drive...`
-        : 'กำลังบันทึกลง Google Sheet...';
+        ? `กำลังอัปโหลด ${selectedImagesBase64.length} ภาพ...`
+        : 'กำลังบันทึกข้อมูล...';
 
       const postPayload = {
         action: 'createPost',
@@ -1276,10 +1357,21 @@
     }
 
     function sharePost(postId) {
-      const url = window.location.href.split('#')[0] + `#post-${postId}`;
-      navigator.clipboard.writeText(url).then(() => {
-        alert('คัดลอกลิงก์โพสต์แล้ว');
-      });
+      const post = rawPosts.find(p => String(p.id) === String(postId));
+      const url = window.location.href.split('#')[0] + '#post-' + encodeURIComponent(postId);
+      const text = post ? String(post.content || '').replace(/\s+/g, ' ').slice(0, 120) : 'ข่าวจาก PCU Nonsila Portal';
+
+      if (navigator.share) {
+        navigator.share({ title: 'PCU Nonsila Portal', text: text, url: url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text + ' ' + url).then(() => {
+          alert('คัดลอกลิงก์แชร์โพสต์แล้ว วางใน LINE / Facebook ได้เลย');
+        }).catch(() => {
+          prompt('คัดลอกลิงก์นี้ไปแชร์ต่อได้เลย', text + ' ' + url);
+        });
+      } else {
+        prompt('คัดลอกลิงก์นี้ไปแชร์ต่อได้เลย', text + ' ' + url);
+      }
     }
 
     function linkify(text) {
