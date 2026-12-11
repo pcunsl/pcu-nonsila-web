@@ -1407,6 +1407,162 @@
     let aiChatHistory = [];
     let isAiLoading = false;
 
+    /* ================= ผู้ช่วย AI: คลังความรู้ระบบ/ไฟล์/ลิงก์ + ค้นหาอัจฉริยะ ================= */
+    var AI_DIRECTORY = [];
+    let aiLinkBucketId = 0;
+    window._aiLinkBuckets = {};
+
+    function aiNorm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+
+    var AI_TAB_ALIASES = {
+      1: 'แดชบอร์ด dashboard รายงาน สถิติ ภาพรวม',
+      2: 'แดชบอร์ด dashboard ประเมิน ความพึงพอใจ',
+      3: 'ส่งเคลม เคลม ฝากครรภ์ วางแผน ครอบครัว anc สิทธิ',
+      4: 'ทะเบียน ข้อมูลรวม ทะเบียนรวม',
+      5: 'telemed telemedicine telehealth แพทย์ทางไกล วิดีโอ รักษาทางไกล',
+      6: 'วางแผน ครอบครัว อนามัย แม่และเด็ก',
+      7: 'smart anc ฝากครรภ์ คลินิก',
+      8: 'smart anc ฝากครรภ์ ประเมิน พึงพอใจ',
+      9: 'hi ci home island ต่างชาติ ชาวต่างชาติ ทะเบียนคนไข้',
+      10: 'srrt ebs command center เฝ้าระวัง เหตุการณ์',
+      11: 'epi triage ระบาด แจ้งเตือน โรคติดต่อ',
+      12: 'ขยะมูลฝอย ขยะติดเชื้อ สิ่งแวดล้อม',
+      13: 'action plan แผนงาน ปฏิบัติการ เป้าหมาย ปีงบ 2570',
+      14: 'คำสั่ง แต่งตั้ง ไฟล์คำสั่ง',
+      15: 'ระเบียบ ปฏิบัติ ข้อบังคับ',
+      16: 'สอน บัดดี้ buddy care'
+    };
+
+    function aiLcsLen(a, b) {
+      const la = a.length, lb = b.length;
+      if (!la || !lb) return 0;
+      let prev = new Array(lb + 1).fill(0), best = 0;
+      for (let i = 1; i <= la; i++) {
+        const cur = new Array(lb + 1).fill(0);
+        for (let j = 1; j <= lb; j++) {
+          if (a.charAt(i - 1) === b.charAt(j - 1)) {
+            cur[j] = prev[j - 1] + 1;
+            if (cur[j] > best) best = cur[j];
+          }
+        }
+        prev = cur;
+      }
+      return best;
+    }
+
+    function initAiDirectory() {
+      if (AI_DIRECTORY.length) return;
+      MAIN_TABS.forEach(function (t, i) {
+        if (i === 0) return;
+        AI_DIRECTORY.push({
+          name: t.name, url: t.url, icon: t.icon, tabIndex: i,
+          desc: t.noEmbed ? 'หน้า Google Sites — เปิดในหน้าต่างใหม่' : 'เปิดในเว็บนี้ (แท็บด้านบน)',
+          k: t.name + ' ' + (AI_TAB_ALIASES[i] || '')
+        });
+      });
+      AI_DIRECTORY.push(
+        { name: 'หน้าแรก / กระดานข่าวสาร', icon: 'fa-house', tabIndex: 0, desc: 'กระดานข่าวสารและกิจกรรมกลุ่มงาน', k: 'home หน้าแรก ข่าวสาร กิจกรรม กระดานข่าว โพสต์' },
+        { name: 'ปฏิทินกลุ่มงาน', icon: 'fa-calendar-days', action: 'calendar', desc: 'เลื่อนไปยังปฏิทินงานและกิจกรรม', k: 'ปฏิทิน กลุ่มงาน ตารางงาน' },
+        { name: 'ปฏิทิน (Google Calendar)', icon: 'fa-calendar-plus', url: 'https://calendar.google.com/calendar/embed?src=573e25e2e4a576929780b833e4ac5ce15d566f35bfa43116b5ca5fddf86df5aa%40group.calendar.google.com&ctz=Asia%2FBangkok', desc: 'เปิดปฏิทินบน Google Calendar', k: 'calendar ปฏิทิน ตารางงาน วัน เดือน' },
+        { name: 'เว็บโรงพยาบาลโนนศิลา', icon: 'fa-hospital', url: 'https://nonsilahos.moph.go.th/', desc: 'เว็บไซต์อย่างเป็นทางการของ รพ.', k: 'โรงพยาบาล รพ โนนศิลา เว็บ เว็บไซด์ hos nonsila' },
+        { name: 'GTW BACKoffice', icon: 'fa-briefcase', url: 'https://77652.gtwoffice.com/login', desc: 'ระบบหลังบ้านงานสารบรรณ/ราชการ', k: 'gtw backoffice สารบรรณ หนังสือราชการ งานสารบรรณ' },
+        { name: 'โฟลเดอร์ Flow ดำเนินงาน', icon: 'fa-project-diagram', url: 'https://drive.google.com/drive/folders/1RMCgJhIPJlS-hWCwRDSumy0G9v1o_PWZ', desc: 'Google Drive — ไฟล์ขั้นตอนการดำเนินงาน', k: 'flow ไฟล์ ขั้นตอน ดำเนินงาน drive โฟลเดอร์' },
+        { name: 'อัลบั้มภาพกิจกรรม', icon: 'fa-images', url: 'https://drive.google.com/drive/folders/15kYENh0BGV7ABISpOgGHJ2csjB30sPW1', desc: 'Google Drive — รูปถ่ายกิจกรรมทั้งหมด', k: 'รูป รูปถ่าย ภาพ อัลบั้ม กิจกรรม photo' },
+        { name: 'คลังเอกสารวิชาการ', icon: 'fa-file-pdf', url: 'https://drive.google.com/drive/folders/1P4yBGc1-_Z-KvpP3XQu10m0CLq9PgnLu', desc: 'Google Drive — เอกสาร/ไฟล์วิชาการ', k: 'เอกสาร ไฟล์ pdf วิชาการ หนังสือ คำสั่ง เอกสารราชการ ค้นหาไฟล์' },
+        { name: 'ระบบ NTIP', icon: 'fa-lungs', url: 'http://103.74.253.10/UIForm/Login.aspx', desc: 'คัดกรองมะเร็งปอดระดับประเทศ', k: 'ntip ปอด มะเร็ง คัดกรอง screening' },
+        { name: 'ประเมินมาตรฐาน HS4', icon: 'fa-clipboard-check', url: 'https://hs4.hss.moph.go.th/login', desc: 'ประเมินมาตรฐานบริการ รพ.สต./PCU', k: 'hs4 ประเมิน มาตรฐาน รพสต pcu health service' },
+        { name: 'ระบบความเสี่ยง HRMS', icon: 'fa-exclamation-triangle', url: 'https://hrms59.thai-nrls.org/HRMS77652/Account/Login', desc: 'รายงานเหตุการณ์ความเสี่ยง', k: 'hrms ความเสี่ยง เหตุการณ์ ไม่พึงประสงค์ incident ร้องเรียน' },
+        { name: 'e-Manifest', icon: 'fa-recycle', url: 'https://e-manifest.anamai.moph.go.th/', desc: 'ระบบ_manifest_ขยะติดเชื้อ', k: 'manifest ขยะ ติดเชื้อ บำบัด สิ่งแวดล้อม โรงพักขยะ' },
+        { name: 'HDC โคราช (ข้อมูลสุขภาพ)', icon: 'fa-chart-line', url: 'https://hdc.moph.go.th/kkn/public/main', desc: 'ศูนย์ข้อมูลสุขภาพ จ.โคราช', k: 'hdc ข้อมูล รายงาน สถิติ kkh โคราช ดึงข้อมูล' },
+        { name: 'KTB Health Platform', icon: 'fa-id-card', url: 'https://www.healthplatform.krungthai.com/healthPlatform/login', desc: 'แพลตฟอร์มสุขภาพธนาคารกรุงไทย', k: 'ktb กรุงไทย แพลตฟอร์ม สุขภาพ ประชาชน' },
+        { name: 'MOPH Appointment', icon: 'fa-calendar-check', url: 'https://moph-appointment-cms.moph.go.th/login', desc: 'ระบบนัดหมายกระทรวงสาธารณสุข', k: 'นัด appointment appt หมอนัด cbs' },
+        { name: 'สอน.บัดดี้ (Buddy Care)', icon: 'fa-user-doctor', url: 'https://buddy-care.org/auth', desc: 'ระบบ buddies care สอน.', k: 'บัดดี้ buddy care บอดดี้ สอน' },
+        { name: 'ตรวจเวชระเบียนเรียลไทม์', icon: 'fa-stethoscope', url: 'http://172.30.20.238/ClaimNONSILA/index.php', desc: 'Claim Nonsila — ใช้ภายในเครือข่าย (172.30.20.238)', k: 'เวชระเบียน claim ตรวจเวชระเบียน คนไข้ ip เครือข่าย' },
+        { name: 'แบบประเมินความพึงพอใจ', icon: 'fa-star', url: 'https://script.google.com/macros/s/AKfycbyFSG9CsgG3EhKmI7z8s2qh1-3EIcjfcWhqmV3blhGRFzoR4tP6APiBW9dSzyNpdeRvdQ/exec', desc: 'แบบสอบถามความพึงพอใจผู้ใช้งาน', k: 'ประเมิน ความพึงพอใจ แบบสอบถาม survey ผู้ใช้บริการ' },
+        { name: 'คู่มือการใช้งานเว็บไซต์', icon: 'fa-book-open', action: 'manual', desc: 'เปิดคู่มือการใช้งานเว็บทันที', k: 'คู่มือ ใช้งาน วิธีใช้ how to เริ่มต้น' }
+      );
+    }
+
+    function aiSearchLinks(query) {
+      initAiDirectory();
+      const q = aiNorm(query);
+      if (!q) return [];
+      const scored = AI_DIRECTORY.map(function (item) {
+        let score = 0;
+        const name = aiNorm(item.name), keys = aiNorm(item.k), desc = aiNorm(item.desc);
+        if (name && q.includes(name)) score += 6;
+        String(item.k || '').split(/\s+/).forEach(function (kw) {
+          const k2 = aiNorm(kw);
+          if (k2 && k2.length >= 2 && q.includes(k2)) score += 3;
+        });
+        String(query).toLowerCase().split(/[^a-z0-9.]+/).forEach(function (w) {
+          if (w.length >= 3 && (name.includes(w) || keys.includes(w))) score += 2;
+        });
+        if (desc && desc.length > 8 && q.includes(desc)) score += 1;
+        // Thai has no spaces: also match when the keyword is a contiguous substring inside the question
+        String(item.k || '').split(/\s+/).forEach(function (kw) {
+          const k2 = aiNorm(kw);
+          if (k2.length < 5) return;
+          let run = 0;
+          for (let s = 0; s + 4 <= k2.length; s++) {
+            for (let e = k2.length; e > s + run; e--) {
+              if (q.includes(k2.substring(s, e))) { if (e - s > run) run = e - s; break; }
+            }
+          }
+          if (run >= 6) score += 5; else if (run >= 5) score += 3; else if (run >= 4) score += 1;
+        });
+        return { item: item, score: score };
+      }).filter(function (s) { return s.score >= 3; }).sort(function (a, b) { return b.score - a.score; });
+      return scored.slice(0, 6).map(function (s) { return s.item; });
+    }
+
+    function aiLinkJump(bucket, i) {
+      const item = (window._aiLinkBuckets[bucket] || [])[i];
+      if (!item) return;
+      if (item.action === 'manual') { toggleAiChat(false); openManualModal(); return; }
+      if (item.action === 'calendar') {
+        toggleAiChat(false);
+        switchTab(0);
+        const cal = document.getElementById('view-calendar');
+        if (cal) cal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (typeof item.tabIndex === 'number') { toggleAiChat(false); switchTab(item.tabIndex); return; }
+      if (item.url) window.open(item.url, '_blank', 'noopener');
+    }
+
+    function appendAiLinkFound(links) {
+      if (!links || !links.length) return;
+      const b = ++aiLinkBucketId;
+      window._aiLinkBuckets[b] = links;
+      const container = document.getElementById('aiChatMessages');
+      if (!container) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-2.5';
+      wrapper.innerHTML = `
+        <div class="w-7 h-7 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xs flex-shrink-0 shadow-sm mt-0.5">
+          <i class="fa-solid fa-magnifying-glass-location"></i>
+        </div>
+        <div class="bg-white border border-dashed border-pink-300 rounded-2xl p-2.5 text-xs shadow-sm max-w-[85%] w-full">
+          <div class="text-[10px] font-bold text-pink-700 uppercase tracking-wide mb-1.5">
+            <i class="fa-solid fa-link mr-1"></i>พบ ${links.length} ระบบ/ไฟล์ที่เข้ากับการค้นหา — กดเพื่อไปได้เลย
+          </div>
+          <div class="space-y-1">
+            ${links.map((it, i) => `
+              <button type="button" onclick="aiLinkJump(${b}, ${i})" class="w-full text-left flex items-center gap-2 p-2 rounded-xl bg-pink-50/60 hover:bg-pink-100 border border-pink-100 transition">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-[11px] flex-shrink-0"><i class="fa-solid ${it.icon || 'fa-link'}"></i></div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-semibold text-pink-900 truncate">${escapeHtml(it.name)}</div>
+                  <div class="text-[10px] text-slate-500 truncate">${escapeHtml(it.desc || '')}</div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-pink-400 flex-shrink-0"></i>
+              </button>`).join('')}
+          </div>
+        </div>`;
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
     function toggleAiChat(forceOpen) {
       const chatWin = document.getElementById('aiChatWindow');
       if (!chatWin) return;
@@ -1431,7 +1587,7 @@
             </div>
             <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm p-3 text-xs text-slate-700 shadow-sm max-w-[85%] leading-relaxed">
               สวัสดีครับ! ผมคือ <strong>ผู้ช่วย AI กลุ่มงาน (Gemini)</strong> ประจำกลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา<br>
-              สามารถช่วยตอบคำถาม ร่างข่าวประชาสัมพันธ์ หรือสรุปแนวทางงานสาธารณสุขได้เลยครับ 🌸
+              สามารถ<strong>ค้นหาระบบ/ลิงก์/ไฟล์เอกสาร</strong>ที่กลุ่มงานใช้ได้ทันที — พิมพ์เช่น "ระบบส่งเคลมอยู่ไหน" หรือ "ค้นหาไฟล์เอกสารวิชาการ" หรือให้ตอบคำถาม ร่างข่าว สรุปแนวทางงานสาธารณสุขได้เลยครับ 🌸
             </div>
           </div>
         `;
@@ -1458,8 +1614,17 @@
       appendAiMessage('user', text);
       aiChatHistory.push({ role: 'user', content: text });
 
-      // จำกัดประวัติส่งล่าสุด 10 ข้อความเพื่อความเร็ว
-      const recentHistory = aiChatHistory.slice(-10);
+      // ค้นหาทันทีจากคลังระบบ/ไฟล์/ลิงก์ของหน่วยงาน (ไม่ต้องรอ AI)
+      const foundLinks = aiSearchLinks(text);
+      appendAiLinkFound(foundLinks);
+
+      // จำกัดประวัติส่งล่าสุด 10 ข้อความเพื่อความเร็ว + แทรก ทำเนียบระบบ/ลิงก์ ที่เกี่ยวข้องให้ Gemini อ้างอิง
+      let payloadHistory = aiChatHistory.slice(-10).map(m => ({ role: m.role, content: m.content }));
+      if (foundLinks.length && payloadHistory.length) {
+        const dirNote = foundLinks.map(function (l) { return '- ' + l.name + ' : ' + (l.url || 'เปิดได้ในเว็บไซต์นี้'); }).join('\n');
+        payloadHistory[payloadHistory.length - 1].content += '\n\n[ข้อมูลอ้างอิง — ทำเนียบระบบ/ไฟล์/ลิงก์ภายในหน่วยงานที่ตรงกับคำถาม (หากคำตอบเกี่ยวข้อง ให้แนะนำระบบเหล่านี้พร้อมแนบลิงก์จริง): \n' + dirNote + ']';
+      }
+      const recentHistory = payloadHistory;
       const modelId = document.getElementById('aiModelSelect')?.value || 'gemini-3.1-flash-lite';
 
       setAiLoading(true);
@@ -1767,6 +1932,12 @@
 
     
     <div class="px-3 py-2 bg-pink-50/70 border-b border-pink-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar flex-shrink-0">
+      <button type="button" onclick="sendQuickAiPrompt('ช่วยค้นหาให้หน่อย: ระบบส่งเคลมบริการฝากครรภ์และวางแผนครอบครัว')" class="text-[11px] bg-white hover:bg-pink-100 text-pink-700 border border-pink-200/80 px-2.5 py-1 rounded-full whitespace-nowrap transition flex-shrink-0">
+        🔍 ค้นหาระบบ/ลิงก์
+      </button>
+      <button type="button" onclick="sendQuickAiPrompt('ช่วยค้นหาไฟล์: คลังเอกสารวิชาการ กับ อัลบั้มภาพกิจกรรม')" class="text-[11px] bg-white hover:bg-pink-100 text-pink-700 border border-pink-200/80 px-2.5 py-1 rounded-full whitespace-nowrap transition flex-shrink-0">
+        📁 ค้นหาไฟล์เอกสาร
+      </button>
       <button type="button" onclick="sendQuickAiPrompt('ช่วยร่างข่าวประชาสัมพันธ์กิจกรรมลงพื้นที่ของกลุ่มงานบริการด้านปฐมภูมิ รพ.โนนศิลา ให้น่าสนใจและเป็นทางการ')" class="text-[11px] bg-white hover:bg-pink-100 text-pink-700 border border-pink-200/80 px-2.5 py-1 rounded-full whitespace-nowrap transition flex-shrink-0">
         📝 ร่างข่าวกิจกรรม
       </button>
@@ -1786,7 +1957,7 @@
         </div>
         <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm p-3 text-xs text-slate-700 shadow-sm max-w-[85%] leading-relaxed">
           สวัสดีครับ! ผมคือ <strong>ผู้ช่วย AI กลุ่มงาน (Gemini)</strong> ประจำกลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา<br>
-          สามารถช่วยตอบคำถาม ร่างข่าวประชาสัมพันธ์ หรือสรุปแนวทางงานสาธารณสุขได้เลยครับ 🌸
+          สามารถ<strong>ค้นหาระบบ/ลิงก์/ไฟล์เอกสาร</strong>ที่กลุ่มงานใช้ได้ทันที — พิมพ์เช่น "ระบบส่งเคลมอยู่ไหน" หรือ "ค้นหาไฟล์เอกสารวิชาการ" หรือให้ตอบคำถาม ร่างข่าว สรุปแนวทางงานสาธารณสุขได้เลยครับ 🌸
         </div>
       </div>
     </div>
