@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full"><head>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <title>เว็ปไซต์กลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา</title>
+
+  <!-- ============================================================
+       เว็บไซต์กลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา (Standalone)
+       - ไฟล์ HTML เดียว จบในตัว นำขึ้น Hosting ใดก็ได้ (GitHub Pages / Netlify / Vercel)
+       - ข้อมูลข่าว/ความคิดเห็นทั้งหมดดึงจาก Google Apps Script (Google Sheets + Drive) แบบเรียลไทม์
+       - *** จุดเดียวที่ต้องแก้เมื่อย้าย Apps Script คือตัวแปร EXEC_URL ด้านล่าง ***
+       - ข้อจำเป็น: Apps Script ต้อง Deploy แบบ "Anyone" มิฉะนั้นผู้เข้าชมจะดึงข้อมูลไม่ได้
+       ============================================================ -->
+  <script>
+    var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyR8Cet08zkQ1aXq-Rtvs7CyWRVufpNN_WRs5rbVme5sAarZTjcTviDT9dvW4qQ_zg6/exec';
+  </script>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            kanit: ['Kanit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          },
+          screens: {
+            'xs': '420px',
+            '3xl': '1920px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { 
+      font-family: 'Prompt', sans-serif; 
+      background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+      background-attachment: fixed;
+      margin: 0; 
+      padding: 0; 
+      color: #334155; 
+      overflow-x: hidden;
+      width: 100%;
+    }
+    
+    h1, h2, h3, .font-heading {
+      font-family: 'Kanit', sans-serif;
+    }
+
+     
+    .section-title { 
+      font-size: 15px; 
+      font-weight: 600; 
+      margin: 16px 0 10px 0; 
+      color: #831843; 
+      border-left: 4px solid #db2777; 
+      padding-left: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title:first-child { margin-top: 2px; }
+
+     
+    .sidebar-grid { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 6px; 
+    }
+    @media (min-width: 1024px) {
+      .sidebar-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+     
+    .app-btn {
+      background: #fff1f2; 
+      border-radius: 10px; 
+      padding: 6px 10px; 
+      text-align: left; 
+      text-decoration: none; 
+      display: flex; 
+      flex-direction: row; 
+      align-items: center; 
+      justify-content: flex-start;
+      gap: 10px;
+      border: 1px solid transparent; 
+      transition: all 0.18s ease; 
+      min-height: 40px;
+      width: 100%;
+      position: relative;
+      cursor: pointer;
+    }
+    .app-btn:active { transform: scale(0.98); }
+    .app-btn:hover { 
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.1); 
+      border-color: #fbcfe8; 
+      transform: translateX(2px);
+    }
+    
+     
+    .icon-box { 
+      width: 28px; 
+      height: 28px; 
+      border-radius: 8px; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      font-size: 13px; 
+      color: white; 
+      margin-bottom: 0; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .app-btn:hover .icon-box {
+      transform: scale(1.06);
+    }
+    .app-btn span { 
+      color: #334155; 
+      font-size: 12.5px; 
+      font-weight: 500; 
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      text-align: left;
+    }
+    .app-btn::after {
+      content: '\f054';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 9px;
+      color: #cbd5e1;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .app-btn:hover::after {
+      color: #db2777;
+      transform: translateX(2px);
+    }
+
+     
+    .c-pink   { background: linear-gradient(135deg, #f472b6, #be185d); }
+    .c-green  { background: linear-gradient(135deg, #34d399, #059669); }
+    .c-blue   { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .c-purple { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .c-orange { background: linear-gradient(135deg, #fbbf24, #ea580c); }
+    .c-red    { background: linear-gradient(135deg, #f87171, #dc2626); }
+    .c-cyan   { background: linear-gradient(135deg, #22d3ee, #0891b2); }
+    .c-yellow { background: linear-gradient(135deg, #fde047, #ca8a04); }
+
+    .line-clamp-auto {
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+     
+    .tab-btn.active {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-20{bottom:5rem}.bottom-4{bottom:1rem}.left-3{left:0.75rem}.left-3\.5{left:0.875rem}.right-3{right:0.75rem}.right-4{right:1rem}.top-0{top:0px}.top-1\/2{top:50%}.top-4{top:1rem}.bottom-2\.5{bottom:0.625rem}.right-2\.5{right:0.625rem}.top-3{top:0.75rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.\!my-0{margin-top:0px !important;margin-bottom:0px !important}.mx-auto{margin-left:auto;margin-right:auto}.\!mb-2\.5{margin-bottom:0.625rem !important}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-auto{margin-top:auto}.mr-0\.5{margin-right:0.125rem}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[310px\]{height:310px}.h-\[520px\]{height:520px}.h-\[92vh\]{height:92vh}.h-full{height:100%}.h-12{height:3rem}.h-44{height:11rem}.max-h-36{max-height:9rem}.max-h-60{max-height:15rem}.max-h-\[75vh\]{max-height:75vh}.max-h-\[85vh\]{max-height:85vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-12{width:3rem}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-\[85\%\]{max-width:85%}.max-w-full{max-width:100%}.max-w-xl{max-width:36rem}.max-w-\[110px\]{max-width:110px}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.scroll-mt-24{scroll-margin-top:6rem}.scroll-mt-28{scroll-margin-top:7rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-x-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.375rem * var(--tw-space-x-reverse));margin-left:calc(0.375rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.625rem * var(--tw-space-x-reverse));margin-left:calc(0.625rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-tl-sm{border-top-left-radius:0.125rem}.border{border-width:1px}.border-0{border-width:0px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300\/30{border-color:rgb(110 231 183 / 0.3)}.border-pink-100{--tw-border-opacity:1;border-color:rgb(252 231 243 / var(--tw-border-opacity, 1))}.border-pink-100\/60{border-color:rgb(252 231 243 / 0.6)}.border-pink-200{--tw-border-opacity:1;border-color:rgb(251 207 232 / var(--tw-border-opacity, 1))}.border-pink-200\/70{border-color:rgb(251 207 232 / 0.7)}.border-pink-200\/80{border-color:rgb(251 207 232 / 0.8)}.border-pink-300\/40{border-color:rgb(249 168 212 / 0.4)}.border-pink-600{--tw-border-opacity:1;border-color:rgb(219 39 119 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-pink-100\/80{border-color:rgb(252 231 243 / 0.8)}.border-t-pink-600{--tw-border-opacity:1;border-top-color:rgb(219 39 119 / var(--tw-border-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-black\/95{background-color:rgb(0 0 0 / 0.95)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-200{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.bg-emerald-300{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.bg-emerald-400\/20{background-color:rgb(52 211 153 / 0.2)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-pink-100{--tw-bg-opacity:1;background-color:rgb(252 231 243 / var(--tw-bg-opacity, 1))}.bg-pink-300{--tw-bg-opacity:1;background-color:rgb(249 168 212 / var(--tw-bg-opacity, 1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.bg-pink-50\/30{background-color:rgb(253 242 248 / 0.3)}.bg-pink-50\/40{background-color:rgb(253 242 248 / 0.4)}.bg-pink-50\/50{background-color:rgb(253 242 248 / 0.5)}.bg-pink-50\/70{background-color:rgb(253 242 248 / 0.7)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/75{background-color:rgb(15 23 42 / 0.75)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-pink-950\/70{background-color:rgb(80 7 36 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-fuchsia-500{--tw-gradient-from:#d946ef var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 70 239 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-fuchsia-500\/40{--tw-gradient-from:rgb(217 70 239 / 0.4) var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 70 239 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pink-500{--tw-gradient-from:#ec4899 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 72 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pink-600{--tw-gradient-from:#db2777 var(--tw-gradient-from-position);--tw-gradient-to:rgb(219 39 119 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pink-700{--tw-gradient-from:#be185d var(--tw-gradient-from-position);--tw-gradient-to:rgb(190 24 93 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pink-50{--tw-gradient-from:#fdf2f8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(253 242 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-rose-500{--tw-gradient-to:rgb(244 63 94 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f43f5e var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-rose-700{--tw-gradient-to:rgb(190 18 60 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #be123c var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-rose-50\/70{--tw-gradient-to:rgb(255 241 242 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(255 241 242 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-fuchsia-600{--tw-gradient-to:#c026d3 var(--tw-gradient-to-position)}.to-pink-500{--tw-gradient-to:#ec4899 var(--tw-gradient-to-position)}.to-pink-500\/40{--tw-gradient-to:rgb(236 72 153 / 0.4) var(--tw-gradient-to-position)}.to-pink-900{--tw-gradient-to:#831843 var(--tw-gradient-to-position)}.to-rose-500{--tw-gradient-to:#f43f5e var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-fuchsia-50{--tw-gradient-to:#fdf4ff var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.pb-2{padding-bottom:0.5rem}.pl-3{padding-left:0.75rem}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:0.125rem}.pr-1{padding-right:0.25rem}.pr-3{padding-right:0.75rem}.pr-3\.5{padding-right:0.875rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-pink-100{--tw-text-opacity:1;color:rgb(252 231 243 / var(--tw-text-opacity, 1))}.text-pink-200{--tw-text-opacity:1;color:rgb(251 207 232 / var(--tw-text-opacity, 1))}.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182 / var(--tw-text-opacity, 1))}.text-pink-500{--tw-text-opacity:1;color:rgb(236 72 153 / var(--tw-text-opacity, 1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119 / var(--tw-text-opacity, 1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93 / var(--tw-text-opacity, 1))}.text-pink-700\/60{color:rgb(190 24 93 / 0.6)}.text-pink-700\/70{color:rgb(190 24 93 / 0.7)}.text-pink-800{--tw-text-opacity:1;color:rgb(157 23 77 / var(--tw-text-opacity, 1))}.text-pink-900\/70{color:rgb(131 24 67 / 0.7)}.text-pink-950{--tw-text-opacity:1;color:rgb(80 7 36 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-pink-700\/80{color:rgb(190 24 93 / 0.8)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-pink-500\/30{--tw-shadow-color:rgb(236 72 153 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-500:hover{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.hover\:border-pink-400:hover{--tw-border-opacity:1;border-color:rgb(244 114 182 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-50\/20:hover{background-color:rgb(236 253 245 / 0.2)}.hover\:bg-pink-100:hover{--tw-bg-opacity:1;background-color:rgb(252 231 243 / var(--tw-bg-opacity, 1))}.hover\:bg-pink-50:hover{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:from-fuchsia-500\/60:hover{--tw-gradient-from:rgb(217 70 239 / 0.6) var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 70 239 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-pink-600:hover{--tw-gradient-from:#db2777 var(--tw-gradient-from-position);--tw-gradient-to:rgb(219 39 119 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-fuchsia-700:hover{--tw-gradient-to:#a21caf var(--tw-gradient-to-position)}.hover\:to-pink-500\/60:hover{--tw-gradient-to:rgb(236 72 153 / 0.6) var(--tw-gradient-to-position)}.hover\:to-rose-600:hover{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.hover\:text-pink-600:hover{--tw-text-opacity:1;color:rgb(219 39 119 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-pink-700:hover{--tw-text-opacity:1;color:rgb(190 24 93 / var(--tw-text-opacity, 1))}.hover\:shadow:hover{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-pink-500\/10:hover{--tw-shadow-color:rgb(236 72 153 / 0.1);--tw-shadow:var(--tw-shadow-colored)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.focus\:ring-pink-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(236 72 153 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-50:disabled{opacity:0.5}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 420px){.xs\:inline{display:inline}}@media (min-width: 640px){.sm\:bottom-6{bottom:1.5rem}.sm\:left-auto{left:auto}.sm\:right-6{right:1.5rem}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:h-\[340px\]{height:340px}.sm\:h-48{height:12rem}.sm\:w-\[410px\]{width:410px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:p-4{padding:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:h-12{height:3rem}.md\:w-12{width:3rem}.md\:w-64{width:16rem}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.md\:space-x-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.875rem * var(--tw-space-x-reverse));margin-left:calc(0.875rem * calc(1 - var(--tw-space-x-reverse)))}.md\:p-4{padding:1rem}.md\:p-5{padding:1.25rem}.md\:p-6{padding:1.5rem}.md\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.md\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-\[84px\]{top:84px}.lg\:max-h-\[calc\(100dvh-100px\)\]{max-height:calc(100dvh - 100px)}.lg\:grid-cols-\[1fr_320px\]{grid-template-columns:1fr 320px}.lg\:gap-6{gap:1.5rem}.lg\:overflow-y-auto{overflow-y:auto}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1280px){.xl\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.xl\:grid-cols-\[1fr_350px\]{grid-template-columns:1fr 350px}.xl\:px-10{padding-left:2.5rem;padding-right:2.5rem}}@media (min-width: 1536px){.\32xl\:grid-cols-\[1fr_380px\]{grid-template-columns:1fr 380px}}</style></head>
+<body class="min-h-screen flex flex-col w-full">
+
+  
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b border-pink-200/80 w-full">
+    <div class="w-full px-3 sm:px-6 lg:px-8 xl:px-10 py-2.5 md:py-3 flex items-center justify-between gap-2">
+      
+      
+      <div class="flex items-center space-x-2.5 md:space-x-3.5 min-w-0">
+        
+        <div class="relative w-11 h-11 md:w-12 md:h-12 rounded-2xl overflow-hidden bg-pink-50 border border-pink-200 shadow-sm flex items-center justify-center flex-shrink-0">
+          <img src="https://drive.google.com/thumbnail?id=1ptCq90O9udeXaYbQ5v3nqSx0-iKqFRA_&amp;sz=w500" alt="PCU Nonsila Logo" class="w-full h-full object-contain p-1" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1ptCq90O9udeXaYbQ5v3nqSx0-iKqFRA_';">
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-pink-950 leading-tight truncate">กลุ่มงานบริการด้านปฐมภูมิและองค์รวม</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5 truncate">
+            <span>โรงพยาบาลโนนศิลา</span>
+            <span class="w-1 h-1 rounded-full bg-pink-300 flex-shrink-0"></span>
+            <span class="text-pink-600 font-semibold truncate">PCU Nonsila Portal</span>
+          </p>
+        </div>
+      </div>
+
+      
+      <div class="flex items-center space-x-1.5 md:space-x-2 flex-shrink-0">
+        
+        <button onclick="openManualModal()" title="เปิดคู่มือการใช้งานเว็บไซต์" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200/80 rounded-xl text-xs font-medium transition">
+          <i class="fa-solid fa-book-open text-xs"></i>
+          <span>คู่มือใช้งาน</span>
+        </button>
+
+        
+        <button onclick="toggleFullScreen()" title="ขยายเต็มหน้าจอ" class="p-2 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition">
+          <i id="fullscreenIcon" class="fa-solid fa-expand text-base"></i>
+        </button>
+
+        
+        <button id="refreshBtn" onclick="loadPosts()" title="รีเฟรชข้อมูลข่าว" class="p-2 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition">
+          <i class="fa-solid fa-rotate-right text-base"></i>
+        </button>
+
+        
+        <button onclick="openPostModal()" class="px-3.5 py-2 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 active:scale-95 text-white font-medium text-xs md:text-sm rounded-xl shadow-sm hover:shadow transition flex items-center space-x-1.5">
+          <i class="fa-solid fa-plus text-xs"></i>
+          <span class="hidden xs:inline">สร้างโพสต์</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= แถบเมนูหลัก (Tabs) — ตามเมนู Google Sites ================= -->
+  <nav id="tabBar" class="sticky z-20 bg-white/90 backdrop-blur-md border-b border-pink-200/70 shadow-sm w-full" style="top:62px;">
+    <div id="tabBarInner" class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar px-3 sm:px-5 lg:px-8 xl:px-10 py-2"></div>
+  </nav>
+
+  <!-- ================= แผงเนื้อหาของแต่ละแท็บ (iframe) ================= -->
+  <div id="tabPanel" class="hidden w-full px-3 sm:px-5 lg:px-8 xl:px-10 pt-4">
+    <div class="bg-white/95 rounded-2xl border border-pink-200/80 shadow-sm overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-gradient-to-r from-pink-50 to-rose-50 border-b border-pink-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <i id="tabPanelIcon" class="fa-solid fa-chart-line text-pink-500"></i>
+          <span id="tabPanelTitle" class="text-sm font-semibold text-pink-900 truncate font-kanit"></span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button onclick="reloadTabFrame()" title="โหลดหน้าใหม่อีกครั้ง" class="p-2 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition"><i id="tabReloadIcon" class="fa-solid fa-rotate-right text-sm"></i></button>
+          <a id="tabOpenNew" href="#" target="_blank" rel="noopener noreferrer" title="เปิดในแท็บใหม่" class="p-2 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition"><i class="fa-solid fa-arrow-up-right-from-square text-sm"></i></a>
+          <button onclick="switchTab(0)" title="กลับหน้าแรก" class="px-3 py-1.5 bg-pink-100 hover:bg-pink-200 text-pink-700 rounded-xl text-xs font-medium transition"><i class="fa-solid fa-house mr-1"></i>HOME</button>
+        </div>
+      </div>
+      <iframe id="tabFrame" src="about:blank" class="w-full border-0" style="height:calc(100dvh - 240px); min-height:420px;" loading="lazy"></iframe>
+      <div class="px-4 py-2 text-[10px] text-slate-400 border-t border-pink-50 bg-white">
+        <i class="fa-regular fa-circle-info mr-1"></i>หน้านี้ดึงข้อมูลสดจากระบบต้นทางของแต่ละงานโดยตรง — หากข้อมูลยังไม่ขึ้นให้กดปุ่มรีเฟรช หรือเปิดในแท็บใหม่
+      </div>
+    </div>
+  </div>
+
+  
+  <main class="flex-1 w-full px-3 sm:px-5 lg:px-8 xl:px-10 py-4 md:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_350px] 2xl:grid-cols-[1fr_380px] gap-5 lg:gap-6 items-start w-full">
+
+      
+      <div class="space-y-5 w-full min-w-0">
+
+        
+        <section id="view-news" class="space-y-4 w-full scroll-mt-28">
+          
+          
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1 w-full">
+            <div class="flex items-center gap-2.5 border-l-4 border-pink-600 pl-3">
+              <span class="text-lg">📰</span>
+              <h2 class="text-base md:text-lg font-bold text-pink-950 tracking-tight">กระดานข่าวสารและกิจกรรม</h2>
+              <span id="postCountBadge" class="text-[11px] bg-pink-100 text-pink-700 px-2.5 py-0.5 rounded-full border border-pink-200/80 font-medium">12 โพสต์</span>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+              <div class="relative flex-1 md:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-500 text-xs"></i>
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ค้นหาหัวข้อข่าว..." class="w-full pl-9 pr-3.5 py-2 bg-white border border-pink-200 rounded-xl text-xs md:text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 transition">
+              </div>
+
+              <button onclick="loadPosts()" title="รีเฟรชข่าวสาร" class="px-3 py-2 bg-white hover:bg-pink-50 text-pink-800 border border-pink-200 rounded-xl text-xs md:text-sm font-medium shadow-sm transition flex items-center gap-1.5 flex-shrink-0">
+                <i class="fa-solid fa-rotate text-pink-500 text-xs"></i>
+                <span>รีเฟรช</span>
+              </button>
+
+              <button onclick="openPostModal()" class="px-3.5 py-2 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-xl text-xs md:text-sm font-medium shadow-sm transition flex items-center gap-1.5 flex-shrink-0">
+                <i class="fa-solid fa-plus text-xs"></i>
+                <span>เขียนข่าว</span>
+              </button>
+            </div>
+          </div>
+
+          
+          <div id="loadingIndicator" class="flex flex-col items-center justify-center py-12 text-pink-400 bg-white rounded-2xl border border-pink-200/80 w-full hidden">
+            <div class="w-9 h-9 border-3 border-pink-200 border-t-pink-600 rounded-full animate-spin mb-3"></div>
+            <p class="text-xs font-medium text-pink-700/70">กำลังเชื่อมต่อข้อมูลจาก Google Sheet...</p>
+          </div>
+
+          
+          <div id="errorState" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-2xl text-xs flex items-center space-x-2 w-full">
+            <i class="fa-solid fa-circle-exclamation text-sm"></i>
+            <span id="errorMessage">เกิดข้อผิดพลาดในการโหลดข้อมูล</span>
+          </div>
+
+          
+          <div id="postsFeed" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 w-full"></div>
+
+          
+          <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 w-full">
+            <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl">
+              <i class="fa-regular fa-newspaper"></i>
+            </div>
+            <h3 class="text-sm font-semibold text-slate-700">ยังไม่พบข้อมูลข่าวสาร</h3>
+            <p class="text-xs text-slate-400 mt-1">คลิกที่ปุ่ม "เขียนข่าวใหม่" เพื่อเริ่มเผยแพร่ข่าวสาร</p>
+          </div>
+
+        </section>
+
+      </div>
+
+      
+      <aside id="sidebar-section" class="space-y-3 lg:sticky lg:top-[84px] lg:max-h-[calc(100dvh-100px)] lg:overflow-y-auto custom-scrollbar w-full pr-0.5">
+        
+        
+        <section id="view-calendar" class="bg-white/95 rounded-2xl p-3 border border-pink-200/70 shadow-sm w-full scroll-mt-24">
+          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-pink-100">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center text-xs flex-shrink-0">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <h2 class="text-xs font-bold text-pink-950 truncate">ปฏิทินงานและกิจกรรมกลุ่มงาน</h2>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <button onclick="reloadCalendarIframe()" title="รีเฟรชปฏิทิน" class="w-7 h-7 rounded-lg text-slate-400 hover:text-pink-600 hover:bg-pink-50 flex items-center justify-center transition">
+                <i class="fa-solid fa-rotate-right text-[11px]"></i>
+              </button>
+              <a href="https://calendar.google.com/calendar/u/0/newembed?color=%23f691b2&amp;src=573e25e2e4a576929780b833e4ac5ce15d566f35bfa43116b5ca5fddf86df5aa@group.calendar.google.com" target="_blank" title="เปิดใน Google Calendar แท็บใหม่" class="w-7 h-7 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="w-full rounded-xl overflow-hidden border border-pink-100 bg-pink-50/30">
+            <iframe id="googleCalendarFrame" src="https://calendar.google.com/calendar/embed?src=573e25e2e4a576929780b833e4ac5ce15d566f35bfa43116b5ca5fddf86df5aa%40group.calendar.google.com&amp;ctz=Asia%2FBangkok&amp;color=%23f691b2&amp;mode=AGENDA&amp;showTitle=0&amp;showNav=1&amp;showDate=1&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0" class="w-full border-0 h-[310px] sm:h-[340px]" frameborder="0" scrolling="auto" loading="lazy">
+            </iframe>
+          </div>
+        </section>
+
+        
+        <div class="bg-white/95 rounded-2xl p-3 border border-pink-200/70 shadow-sm w-full">
+          <div class="section-title !my-0 !mb-2.5">
+            <div class="flex items-center gap-1.5">
+              <i class="fa-solid fa-house-laptop text-pink-600 text-xs"></i>
+              <span class="text-xs font-bold text-pink-950">ระบบงานภายใน (PCU)</span>
+            </div>
+            <span class="text-[10px] text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded-md font-medium">6</span>
+          </div>
+
+          <div class="sidebar-grid">
+            
+            
+            <button type="button" onclick="switchMainView('calendar')" class="app-btn">
+              <div class="icon-box c-pink"><i class="fas fa-calendar-alt"></i></div>
+              <span>ปฏิทินกลุ่มงาน</span>
+            </button>
+
+            
+            <a href="https://nonsilahos.moph.go.th/" target="_blank" class="app-btn">
+              <div class="icon-box c-green"><i class="fas fa-hospital"></i></div>
+              <span>เว็บ รพ.โนนศิลา</span>
+            </a>
+
+            
+            <a href="https://77652.gtwoffice.com/login" target="_blank" class="app-btn">
+              <div class="icon-box c-blue"><i class="fas fa-briefcase"></i></div>
+              <span>GTW BACKoffice</span>
+            </a>
+
+            
+            <a href="https://drive.google.com/drive/folders/1RMCgJhIPJlS-hWCwRDSumy0G9v1o_PWZ" target="_blank" class="app-btn">
+              <div class="icon-box c-purple"><i class="fas fa-project-diagram"></i></div>
+              <span>Flow ดำเนินงาน</span>
+            </a>
+
+            
+            <a href="https://drive.google.com/drive/folders/15kYENh0BGV7ABISpOgGHJ2csjB30sPW1" target="_blank" class="app-btn">
+              <div class="icon-box c-orange"><i class="fas fa-images"></i></div>
+              <span>อัลบั้มกิจกรรม</span>
+            </a>
+
+            
+            <a href="https://drive.google.com/drive/folders/1P4yBGc1-_Z-KvpP3XQu10m0CLq9PgnLu" target="_blank" class="app-btn">
+              <div class="icon-box c-yellow"><i class="fas fa-file-pdf"></i></div>
+              <span>คลังเอกสารวิชาการ</span>
+            </a>
+
+          </div>
+        </div>
+
+        
+        <div class="bg-white/95 rounded-2xl p-3 border border-pink-200/70 shadow-sm w-full">
+          <div class="section-title !my-0 !mb-2.5">
+            <div class="flex items-center gap-1.5">
+              <i class="fa-solid fa-server text-pink-600 text-xs"></i>
+              <span class="text-xs font-bold text-pink-950">ระบบงานส่วนกลาง / กระทรวงฯ</span>
+            </div>
+            <span class="text-[10px] text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded-md font-medium">8</span>
+          </div>
+
+          <div class="sidebar-grid">
+            
+            <a href="http://103.74.253.10/UIForm/Login.aspx" target="_blank" class="app-btn">
+              <div class="icon-box c-cyan"><i class="fas fa-lungs"></i></div>
+              <span>NTIP</span>
+            </a>
+
+            <a href="https://hs4.hss.moph.go.th/login" target="_blank" class="app-btn">
+              <div class="icon-box c-green"><i class="fas fa-clipboard-check"></i></div>
+              <span>ประเมินมาตรฐานฯ</span>
+            </a>
+
+            <a href="https://hrms59.thai-nrls.org/HRMS77652/Account/Login" target="_blank" class="app-btn">
+              <div class="icon-box c-red"><i class="fas fa-exclamation-triangle"></i></div>
+              <span>ระบบความเสี่ยง HRMS</span>
+            </a>
+
+            <a href="https://e-manifest.anamai.moph.go.th/" target="_blank" class="app-btn">
+              <div class="icon-box c-green"><i class="fas fa-recycle"></i></div>
+              <span>e-manifest</span>
+            </a>
+
+            <a href="https://hdc.moph.go.th/kkn/public/main" target="_blank" class="app-btn">
+              <div class="icon-box c-purple"><i class="fas fa-chart-line"></i></div>
+              <span>HDC</span>
+            </a>
+
+            <a href="https://www.healthplatform.krungthai.com/healthPlatform/login" target="_blank" class="app-btn">
+              <div class="icon-box c-yellow"><i class="fas fa-id-card"></i></div>
+              <span>KTB</span>
+            </a>
+
+            <a href="https://moph-appointment-cms.moph.go.th/login" target="_blank" class="app-btn">
+              <div class="icon-box c-blue"><i class="fas fa-calendar-check"></i></div>
+              <span>MOPH Appt</span>
+            </a>
+
+            <a href="https://buddy-care.org/auth" target="_blank" class="app-btn">
+              <div class="icon-box c-pink"><i class="fas fa-user-friends"></i></div>
+              <span>สอน.บัดดี้</span>
+            </a>
+
+          </div>
+        </div>
+
+        
+        <div class="bg-gradient-to-br from-pink-700 via-rose-700 to-pink-900 rounded-2xl p-3.5 text-white shadow-sm space-y-2 w-full">
+          <div class="text-[11px] font-semibold text-pink-200 uppercase tracking-wider">บริการด่วนพิเศษ</div>
+          
+          <a href="http://172.30.20.238/ClaimNONSILA/index.php" target="_blank" class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
+            <div class="w-8 h-8 rounded-lg bg-rose-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+              <i class="fa-solid fa-stethoscope"></i>
+            </div>
+            <div class="overflow-hidden">
+              <div class="text-xs font-semibold text-white truncate">ตรวจเวชระเบียนเรียลไทม์</div>
+              <div class="text-[10px] text-pink-100 truncate">Claim Nonsila IP: 172.30.20.238</div>
+            </div>
+          </a>
+
+          <a href="https://script.google.com/macros/s/AKfycbyFSG9CsgG3EhKmI7z8s2qh1-3EIcjfcWhqmV3blhGRFzoR4tP6APiBW9dSzyNpdeRvdQ/exec" target="_blank" class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="overflow-hidden">
+              <div class="text-xs font-semibold text-white truncate">แบบประเมินความพึงพอใจ</div>
+              <div class="text-[10px] text-pink-100 truncate">ร่วมประเมินการใช้งานระบบ</div>
+            </div>
+          </a>
+
+          <button type="button" onclick="openManualModal()" class="w-full text-left flex items-center space-x-2.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15">
+            <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="overflow-hidden">
+              <div class="text-xs font-semibold text-white truncate">คู่มือการใช้งานเว็บไซต์</div>
+              <div class="text-[10px] text-pink-100 truncate">เปิดดูเอกสาร PDF ทันที</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="toggleAiChat(true)" class="w-full text-left flex items-center space-x-2.5 p-2 rounded-xl bg-gradient-to-r from-fuchsia-500/40 to-pink-500/40 hover:from-fuchsia-500/60 hover:to-pink-500/60 transition border border-pink-300/40 shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-500 to-pink-500 flex items-center justify-center text-white text-xs flex-shrink-0">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="overflow-hidden flex-1">
+              <div class="text-xs font-semibold text-white truncate flex items-center gap-1.5">
+                <span>ผู้ช่วย AI กลุ่มงาน (Gemini)</span>
+                <span class="bg-emerald-400/20 text-emerald-200 text-[9px] px-1.5 py-0.2 rounded-full border border-emerald-300/30">Ready</span>
+              </div>
+              <div class="text-[10px] text-pink-100 truncate">ถาม-ตอบ ร่างข่าวด้วย Gemini AI</div>
+            </div>
+          </button>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  
+  <div id="manualModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6">
+    <div class="bg-white w-full max-w-6xl h-[92vh] rounded-3xl shadow-2xl border border-slate-100 flex flex-col overflow-hidden">
+      
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 flex-shrink-0">
+        <div class="flex items-center space-x-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm flex-shrink-0">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div class="truncate">
+            <h3 class="text-sm md:text-base font-bold text-slate-800 truncate">คู่มือการใช้งานเว็บไซต์ระบบสารสนเทศ</h3>
+            <p class="text-[11px] text-slate-400 truncate">กลุ่มงานบริการด้านปฐมภูมิและองค์รวม โรงพยาบาลโนนศิลา</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-2 flex-shrink-0">
+          <a href="https://drive.google.com/file/d/1iJ13PWG3tOQZgkb1Zf6xFduz7oU35gci/view?usp=sharing" target="_blank" class="px-3 py-1.5 text-xs text-sky-700 hover:bg-sky-50 rounded-xl border border-sky-200 transition flex items-center gap-1">
+            <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+            <span class="hidden sm:inline">เปิดแท็บใหม่</span>
+          </a>
+          <button onclick="closeManualModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-xl transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      
+      <div class="flex-1 w-full bg-slate-100 relative">
+        <iframe src="https://drive.google.com/file/d/1iJ13PWG3tOQZgkb1Zf6xFduz7oU35gci/preview" class="w-full h-full border-0" allow="autoplay" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="postModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 md:p-4">
+    <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-pen-nib"></i>
+          </div>
+          <h2 class="text-sm md:text-base font-bold text-slate-800">สร้างโพสต์ข่าวสารกลุ่มงาน</h2>
+        </div>
+        <button onclick="closePostModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createPostForm" onsubmit="submitNewPost(event)" class="p-4 md:p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้โพสต์ / หน่วยงาน <span class="text-rose-500">*</span></label>
+          <div class="relative">
+            <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="postAuthor" required="" placeholder="เช่น มัตตัญญุตา, น้อนนนท์, กลุ่มงานบริการปฐมภูมิ..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">เนื้อหาข่าว / ประกาศ / กิจกรรม <span class="text-rose-500">*</span></label>
+          <textarea id="postContent" required="" rows="4" placeholder="พิมพ์รายละเอียดข่าวสาร วัตถุประสงค์ ลิงก์ที่เกี่ยวข้อง..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition custom-scrollbar"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-slate-700">แนบรูปภาพกิจกรรม (เลือกได้หลายรูป)</label>
+            <span class="text-[11px] text-slate-400">บันทึกลง Drive โน๊ตรูปภาพ อัตโนมัติ</span>
+          </div>
+          
+          <label class="border-2 border-dashed border-slate-200 hover:border-emerald-500 rounded-xl p-3 md:p-4 flex flex-col items-center justify-center cursor-pointer bg-slate-50/60 hover:bg-emerald-50/20 transition">
+            <i class="fa-regular fa-image text-2xl text-slate-400 mb-1"></i>
+            <span class="text-xs font-medium text-slate-600">แตะหรือคลิกเพื่อเลือกรูปภาพ</span>
+            <span class="text-[10px] text-slate-400 mt-0.5">รองรับ JPG, PNG, WEBP</span>
+            <input type="file" id="postImagesInput" accept="image/*" multiple="" onchange="handleImageSelection(event)" class="hidden">
+          </label>
+
+          <div id="imagePreviewContainer" class="hidden mt-2 grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-36 overflow-y-auto p-1 custom-scrollbar"></div>
+        </div>
+
+        <div id="uploadProgress" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800 space-y-1.5">
+          <div class="flex items-center justify-between font-medium">
+            <span id="progressText">กำลังประมวลผลและบันทึกข้อมูล...</span>
+            <i class="fa-solid fa-spinner animate-spin"></i>
+          </div>
+          <div class="w-full bg-emerald-200 rounded-full h-1.5 overflow-hidden">
+            <div id="progressBar" class="bg-emerald-600 h-1.5 rounded-full transition-all duration-300" style="width: 35%"></div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-pink-100 flex items-center justify-end space-x-2">
+          <button type="button" onclick="closePostModal()" class="px-3.5 py-2 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl text-xs font-medium transition">
+            ยกเลิก
+          </button>
+          <button type="submit" id="submitPostBtn" class="px-5 py-2 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-xl text-xs font-medium shadow-sm transition flex items-center space-x-1.5">
+            <i class="fa-solid fa-paper-plane text-[10px]"></i>
+            <span>เผยแพร่ข่าว</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <div id="newsDetailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 md:p-6" onclick="if(event.target === this) closeNewsDetailModal()">
+    <div class="bg-white w-full max-w-3xl max-h-[92vh] rounded-3xl shadow-2xl border border-slate-100 flex flex-col overflow-hidden">
+      
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 flex-shrink-0">
+        <div class="flex items-center space-x-3 min-w-0">
+          <div id="detailAvatar" class="w-10 h-10 rounded-full bg-sky-600 text-white font-bold flex items-center justify-center text-sm shadow-sm flex-shrink-0">
+            ข
+          </div>
+          <div class="min-w-0">
+            <h3 id="detailAuthor" class="text-sm md:text-base font-bold text-slate-800 truncate">ผู้โพสต์</h3>
+            <div class="flex items-center space-x-1.5 text-xs text-slate-400">
+              <i class="fa-regular fa-calendar text-[11px]"></i>
+              <span id="detailTimestamp">วันที่</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-2 flex-shrink-0">
+          <button id="detailShareBtn" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-xl border border-slate-200 transition flex items-center gap-1.5">
+            <i class="fa-regular fa-share-from-square"></i>
+            <span class="hidden sm:inline">แชร์</span>
+          </button>
+          <button onclick="closeNewsDetailModal()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-xl transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      
+      <div class="flex-1 overflow-y-auto p-5 md:p-6 space-y-5 custom-scrollbar">
+        
+        <div id="detailContent" class="text-sm md:text-base text-slate-700 leading-relaxed line-clamp-auto"></div>
+
+        
+        <div id="detailImages" class="space-y-3"></div>
+
+        
+        <div class="pt-4 border-t border-slate-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs md:text-sm font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-regular fa-comment-dots text-pink-600"></i>
+              <span>ความคิดเห็น (<span id="detailCommentCount">0</span>)</span>
+            </h4>
+          </div>
+
+          <div id="detailCommentsList" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1"></div>
+
+          <form id="detailCommentForm" class="flex items-center space-x-2 pt-1">
+            <input type="text" id="detailCommentInput" required="" placeholder="แสดงความคิดเห็นของคุณ..." class="flex-1 px-3.5 py-2 bg-pink-50/40 border border-pink-200 rounded-xl text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white transition">
+            <button type="submit" class="px-4 py-2 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-xl text-xs md:text-sm font-medium transition flex items-center space-x-1.5 flex-shrink-0">
+              <span>ส่ง</span>
+              <i class="fa-solid fa-paper-plane text-[10px]"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="imageLightbox" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-2 sm:p-4 md:p-6" onclick="closeLightbox(event)">
+    <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white/80 hover:text-white text-2xl p-2 z-10 transition">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="relative max-w-6xl max-h-[90vh] flex items-center justify-center">
+      <img id="lightboxImage" src="" alt="ขยายรูปภาพ" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl">
+    </div>
+  </div>
+
+  
+  <footer class="mt-auto border-t border-pink-200/80 bg-white/90 py-4 text-center text-xs text-pink-900/70 w-full">
+    <p>© 2026 กลุ่มงานบริการด้านปฐมภูมิและองค์รวม โรงพยาบาลโนนศิลา</p>
+    <p class="text-[11px] text-pink-700/60 mt-0.5">ระบบสารสนเทศ Responsive &amp; Full-Width รองรับทุกอุปกรณ์เชื่อมต่อ Google Sheets &amp; Drive Realtime</p>
+  </footer>
+
+  
+  <script>
+    let rawPosts = [];
+    let selectedImagesBase64 = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedAuthor = localStorage.getItem('lastNewsAuthor');
+      if (savedAuthor) {
+        document.getElementById('postAuthor').value = savedAuthor;
+      }
+      loadPosts();
+    });
+
+    
+    function toggleFullScreen() {
+      const icon = document.getElementById('fullscreenIcon');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          icon.classList.remove('fa-expand');
+          icon.classList.add('fa-compress');
+        }).catch(err => {
+          console.warn('Fullscreen request failed:', err);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().then(() => {
+            icon.classList.remove('fa-compress');
+            icon.classList.add('fa-expand');
+          });
+        }
+      }
+    }
+
+    
+    function switchMainView(mode) {
+      const viewNews = document.getElementById('view-news');
+      const viewCalendar = document.getElementById('view-calendar');
+      const tabHome = document.getElementById('tab-home');
+      const tabCalendar = document.getElementById('tab-calendar');
+
+      if (mode === 'calendar') {
+        tabHome?.classList.remove('active');
+        tabCalendar?.classList.add('active');
+        viewCalendar?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        tabHome?.classList.add('active');
+        tabCalendar?.classList.remove('active');
+        viewNews?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToSidebar() {
+      const sidebar = document.getElementById('sidebar-section');
+      if (sidebar) {
+        sidebar.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function reloadCalendarIframe() {
+      const iframe = document.getElementById('googleCalendarFrame');
+      if (iframe) iframe.src = iframe.src;
+    }
+
+    
+    function openManualModal() {
+      document.getElementById('manualModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeManualModal() {
+      document.getElementById('manualModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    
+    function loadPosts() {
+      const refreshBtn = document.getElementById('refreshBtn');
+      refreshBtn.querySelector('i').classList.add('animate-spin');
+
+      document.getElementById('loadingIndicator').classList.remove('hidden');
+      document.getElementById('errorState').classList.add('hidden');
+      document.getElementById('emptyState').classList.add('hidden');
+
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(onPostsLoaded)
+          .withFailureHandler(onPostsError)
+          .getPostsData();
+      } else {
+        fetch(EXEC_URL + '?action=getPosts')
+          .then(res => res.json())
+          .then(res => {
+            if (res.success) onPostsLoaded(res.data);
+            else onPostsError(res.error);
+          })
+          .catch(err => {
+            onPostsError(err.toString());
+          });
+      }
+    }
+
+    function onPostsLoaded(posts) {
+      document.getElementById('loadingIndicator').classList.add('hidden');
+      document.getElementById('refreshBtn').querySelector('i').classList.remove('animate-spin');
+
+      rawPosts = posts || [];
+      document.getElementById('postCountBadge').innerText = `${rawPosts.length} โพสต์`;
+
+      renderPosts(rawPosts);
+    }
+
+    function onPostsError(error) {
+      document.getElementById('loadingIndicator').classList.add('hidden');
+      document.getElementById('refreshBtn').querySelector('i').classList.remove('animate-spin');
+      document.getElementById('errorState').classList.remove('hidden');
+      document.getElementById('errorMessage').innerText = 'ไม่สามารถดึงข้อมูลข่าวสารได้: ' + (error || 'โปรดตรวจสอบการอนุญาตสิทธิ์');
+    }
+
+    
+    function renderPosts(posts) {
+      const feed = document.getElementById('postsFeed');
+      feed.innerHTML = '';
+
+      if (!posts || posts.length === 0) {
+        document.getElementById('emptyState').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('emptyState').classList.add('hidden');
+
+      posts.forEach((post, index) => {
+        const isLatest = (index === 0 && !document.getElementById('searchInput').value.trim());
+        const card = createPostCardElement(post, isLatest);
+        feed.appendChild(card);
+      });
+    }
+
+    function createPostCardElement(post, isLatest) {
+      const card = document.createElement('article');
+      card.className = 'bg-white/95 rounded-2xl border border-pink-200/70 shadow-sm hover:shadow-lg hover:shadow-pink-500/10 transition-all duration-200 overflow-hidden flex flex-col justify-between group';
+      card.id = `post-${post.id}`;
+
+      const hasImages = post.images && post.images.length > 0;
+      const imageCount = hasImages ? post.images.length : 0;
+
+      
+      const urlMatch = (post.content || '').match(/https?:\/\/[^\s]+/i);
+      const externalUrl = urlMatch ? urlMatch[0] : '';
+
+      
+      const coverHtml = hasImages
+        ? `
+          <div onclick="openNewsDetailModal('${escapeHtml(post.id)}')" class="relative h-44 sm:h-48 w-full bg-pink-50 overflow-hidden cursor-pointer">
+            <img src="${post.images[0]}" alt="ภาพข่าว" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+            ${isLatest ? `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm">ล่าสุด</span>` : ''}
+            ${imageCount > 1 ? `
+              <span class="absolute bottom-2.5 right-2.5 bg-pink-950/70 backdrop-blur-sm text-white text-[11px] font-medium px-2 py-0.5 rounded-lg flex items-center gap-1">
+                <i class="fa-regular fa-images text-[10px]"></i>
+                <span>+${imageCount - 1}</span>
+              </span>
+            ` : ''}
+          </div>
+        `
+        : `
+          <div onclick="openNewsDetailModal('${escapeHtml(post.id)}')" class="relative h-44 sm:h-48 w-full bg-gradient-to-br from-pink-50 via-rose-50/70 to-fuchsia-50 flex flex-col items-center justify-center p-4 cursor-pointer border-b border-pink-100/80">
+            ${isLatest ? `<span class="absolute top-3 left-3 bg-rose-500 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm">ล่าสุด</span>` : ''}
+            <div class="w-12 h-12 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center text-pink-500 text-xl mb-2 group-hover:scale-110 transition">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <span class="text-xs font-medium text-pink-700">คลิกเพื่อเปิดอ่านรายละเอียด</span>
+          </div>
+        `;
+
+      const rightActionHtml = externalUrl
+        ? `<a href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener noreferrer" title="เปิดลิงก์แนบในข่าว" class="w-10 h-10 rounded-xl border border-pink-200 hover:border-pink-400 hover:bg-pink-50 text-pink-500 hover:text-pink-700 flex items-center justify-center transition flex-shrink-0">
+             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+           </a>`
+        : `<button onclick="sharePost('${escapeHtml(post.id)}')" title="คัดลอกลิงก์ข่าว" class="w-10 h-10 rounded-xl border border-pink-200 hover:border-pink-400 hover:bg-pink-50 text-pink-500 hover:text-pink-700 flex items-center justify-center transition flex-shrink-0">
+             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+           </button>`;
+
+      card.innerHTML = `
+        ${coverHtml}
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div>
+            <!-- วันที่และผู้โพสต์ -->
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-2">
+              <div class="flex items-center gap-1.5 truncate">
+                <i class="fa-regular fa-calendar text-pink-500"></i>
+                <span class="truncate">${escapeHtml(post.timestamp)}</span>
+              </div>
+              <span class="text-pink-700/80 font-medium truncate max-w-[110px]" title="${escapeHtml(post.author)}">${escapeHtml(post.author)}</span>
+            </div>
+
+            <!-- เนื้อหาข่าวแบบย่อ 3 บรรทัด -->
+            <h3 onclick="openNewsDetailModal('${escapeHtml(post.id)}')" class="text-sm font-semibold text-slate-800 leading-snug line-clamp-3 cursor-pointer hover:text-pink-700 transition">
+              ${escapeHtml(post.content)}
+            </h3>
+          </div>
+
+          <!-- ปุ่มด้านล่างการ์ด -->
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="openNewsDetailModal('${escapeHtml(post.id)}')" class="flex-1 h-10 px-3 bg-pink-50 hover:bg-pink-100 active:scale-[0.99] text-pink-700 font-semibold text-xs rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-eye text-xs"></i>
+              <span>เปิดอ่านรายละเอียด</span>
+              ${post.commentCount > 0 ? `<span id="card-cmt-${post.id}" class="bg-white/90 text-pink-700 px-1.5 py-0.5 rounded-md text-[10px] border border-pink-100"><i class="fa-regular fa-comment-dots mr-0.5"></i>${post.commentCount}</span>` : ''}
+            </button>
+            ${rightActionHtml}
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    let currentDetailPostId = null;
+
+    function openNewsDetailModal(postId) {
+      const post = rawPosts.find(p => String(p.id) === String(postId));
+      if (!post) return;
+
+      currentDetailPostId = post.id;
+
+      const initial = (post.author || 'ข').charAt(0);
+      const avatarEl = document.getElementById('detailAvatar');
+      avatarEl.innerText = initial;
+      avatarEl.className = `w-10 h-10 rounded-full ${getAvatarBgClass(post.author)} text-white font-bold flex items-center justify-center text-sm shadow-sm flex-shrink-0`;
+
+      document.getElementById('detailAuthor').innerText = post.author || 'ไม่ระบุชื่อ';
+      document.getElementById('detailTimestamp').innerText = post.timestamp || '';
+      document.getElementById('detailContent').innerHTML = linkify(escapeHtml(post.content));
+      document.getElementById('detailShareBtn').onclick = () => sharePost(post.id);
+
+      const imagesContainer = document.getElementById('detailImages');
+      if (post.images && post.images.length > 0) {
+        imagesContainer.innerHTML = renderPostImages(post.images);
+        imagesContainer.classList.remove('hidden');
+      } else {
+        imagesContainer.innerHTML = '';
+        imagesContainer.classList.add('hidden');
+      }
+
+      document.getElementById('detailCommentCount').innerText = (post.comments ? post.comments.length : post.commentCount) || 0;
+      document.getElementById('detailCommentsList').innerHTML = renderCommentsList(post.comments);
+
+      const commentForm = document.getElementById('detailCommentForm');
+      commentForm.onsubmit = (e) => submitDetailComment(e, post.id);
+
+      document.getElementById('newsDetailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNewsDetailModal() {
+      document.getElementById('newsDetailModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      currentDetailPostId = null;
+    }
+
+    function submitDetailComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById('detailCommentInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const author = localStorage.getItem('lastNewsAuthor') || 'ผู้ร่วมงาน';
+      input.value = '';
+
+      const commentData = { postId: postId, author: author, text: text };
+
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(() => refreshCommentsForPost(postId))
+          .addComment(commentData);
+      } else {
+        fetch(EXEC_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'addComment', ...commentData })
+        }).then(() => refreshCommentsForPost(postId));
+      }
+
+      const list = document.getElementById('detailCommentsList');
+      const dummyComment = `
+        <div class="bg-sky-50/70 rounded-xl p-2.5 text-xs border border-sky-100">
+          <div class="flex items-center justify-between text-sky-800 font-semibold mb-0.5">
+            <span class="text-[11px]">${escapeHtml(author)}</span>
+            <span class="text-[10px] text-slate-400 font-normal">เมื่อสักครู่</span>
+          </div>
+          <p class="text-slate-700 text-xs">${escapeHtml(text)}</p>
+        </div>
+      `;
+      if (list.querySelector('p.italic')) list.innerHTML = '';
+      list.insertAdjacentHTML('beforeend', dummyComment);
+    }
+
+    function renderPostImages(images) {
+      const count = images.length;
+      if (count === 1) {
+        return `
+          <div class="rounded-xl overflow-hidden border border-slate-100 max-h-[500px] bg-slate-50 w-full">
+            <img src="${images[0]}" alt="รูปภาพ" onclick="openLightbox('${images[0]}')"
+              class="w-full h-full max-h-[500px] object-contain md:object-cover cursor-zoom-in hover:scale-[1.01] transition duration-200" loading="lazy">
+          </div>
+        `;
+      } else if (count === 2) {
+        return `
+          <div class="grid grid-cols-2 gap-1.5 rounded-xl overflow-hidden max-h-96 bg-slate-50 w-full">
+            ${images.map(img => `
+              <div class="h-64 sm:h-72 overflow-hidden border border-slate-100">
+                <img src="${img}" alt="รูปภาพ" onclick="openLightbox('${img}')" class="w-full h-full object-cover cursor-zoom-in hover:scale-105 transition duration-200" loading="lazy">
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const firstTwo = images.slice(0, 2);
+        const remaining = count - 3;
+        return `
+          <div class="grid grid-cols-3 gap-1.5 rounded-xl overflow-hidden max-h-80 bg-slate-50 w-full">
+            ${firstTwo.map(img => `
+              <div class="h-44 sm:h-52 overflow-hidden border border-slate-100">
+                <img src="${img}" alt="รูปภาพ" onclick="openLightbox('${img}')" class="w-full h-full object-cover cursor-zoom-in hover:scale-105 transition duration-200" loading="lazy">
+              </div>
+            `).join('')}
+            <div class="relative h-44 sm:h-52 overflow-hidden border border-slate-100">
+              <img src="${images[2]}" alt="รูปภาพ" onclick="openLightbox('${images[2]}')" class="w-full h-full object-cover cursor-zoom-in hover:scale-105 transition duration-200" loading="lazy">
+              ${remaining > 0 ? `
+                <div onclick="openLightbox('${images[2]}')" class="absolute inset-0 bg-black/60 flex items-center justify-center text-white font-bold text-sm cursor-pointer">
+                  +${remaining}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderCommentsList(comments) {
+      if (!comments || comments.length === 0) {
+        return `<p class="text-[11px] text-slate-400 italic py-1">ยังไม่มีความคิดเห็น</p>`;
+      }
+
+      return comments.map(c => `
+        <div class="bg-slate-50 rounded-xl p-2 text-xs border border-slate-100">
+          <div class="flex items-center justify-between text-slate-600 font-semibold mb-0.5">
+            <span class="text-[11px]">${escapeHtml(c.author)}</span>
+            <span class="text-[10px] text-slate-400 font-normal">${escapeHtml(c.timestamp)}</span>
+          </div>
+          <p class="text-slate-700 text-xs">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (!query) {
+        renderPosts(rawPosts);
+        return;
+      }
+
+      const filtered = rawPosts.filter(p => 
+        (p.author && p.author.toLowerCase().includes(query)) ||
+        (p.content && p.content.toLowerCase().includes(query))
+      );
+
+      renderPosts(filtered);
+    }
+
+    function toggleComments(postId) {
+      const section = document.getElementById(`comments-section-${postId}`);
+      if (section) section.classList.toggle('hidden');
+    }
+
+    function submitComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const author = localStorage.getItem('lastNewsAuthor') || 'ผู้ร่วมงาน';
+      input.value = '';
+
+      const commentData = { postId: postId, author: author, text: text };
+
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(() => refreshCommentsForPost(postId))
+          .addComment(commentData);
+      } else {
+        fetch(EXEC_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'addComment', ...commentData })
+        }).then(() => refreshCommentsForPost(postId));
+      }
+
+      const list = document.getElementById(`comments-list-${postId}`);
+      const dummyComment = `
+        <div class="bg-emerald-50/60 rounded-xl p-2 text-xs border border-emerald-100">
+          <div class="flex items-center justify-between text-emerald-800 font-semibold mb-0.5">
+            <span class="text-[11px]">${escapeHtml(author)}</span>
+            <span class="text-[10px] text-slate-400 font-normal">เมื่อสักครู่</span>
+          </div>
+          <p class="text-slate-700 text-xs">${escapeHtml(text)}</p>
+        </div>
+      `;
+      list.insertAdjacentHTML('beforeend', dummyComment);
+    }
+
+    function refreshCommentsForPost(postId) {
+      const updateUI = (comments) => {
+        const post = rawPosts.find(p => String(p.id) === String(postId));
+        if (post) {
+          post.comments = comments;
+          post.commentCount = comments.length;
+        }
+
+        if (String(currentDetailPostId) === String(postId)) {
+          const detailList = document.getElementById('detailCommentsList');
+          if (detailList) detailList.innerHTML = renderCommentsList(comments);
+          const detailCount = document.getElementById('detailCommentCount');
+          if (detailCount) detailCount.innerText = comments.length;
+        }
+
+        const cardCmt = document.getElementById(`card-cmt-${postId}`);
+        if (cardCmt) {
+          cardCmt.innerHTML = `<i class="fa-regular fa-comment-dots mr-0.5"></i>${comments.length}`;
+        }
+      };
+
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(updateUI)
+          .getCommentsData(postId);
+      } else {
+        fetch(EXEC_URL + '?action=getComments&postId=' + encodeURIComponent(postId))
+          .then(res => res.json())
+          .then(res => {
+            if (res.success) updateUI(res.data);
+          });
+      }
+    }
+
+    function openPostModal() {
+      document.getElementById('postModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePostModal() {
+      document.getElementById('postModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      selectedImagesBase64 = [];
+      document.getElementById('imagePreviewContainer').innerHTML = '';
+      document.getElementById('imagePreviewContainer').classList.add('hidden');
+      document.getElementById('uploadProgress').classList.add('hidden');
+      document.getElementById('submitPostBtn').disabled = false;
+    }
+
+    function handleImageSelection(event) {
+      const files = event.target.files;
+      if (!files || files.length === 0) return;
+
+      const previewContainer = document.getElementById('imagePreviewContainer');
+      previewContainer.innerHTML = '';
+      previewContainer.classList.remove('hidden');
+      selectedImagesBase64 = [];
+
+      Array.from(files).forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          selectedImagesBase64.push({
+            name: file.name,
+            mimeType: file.type,
+            base64: e.target.result
+          });
+
+          const div = document.createElement('div');
+          div.className = 'relative rounded-lg overflow-hidden border border-slate-200 aspect-square';
+          div.innerHTML = `
+            <img src="${e.target.result}" class="w-full h-full object-cover">
+            <button type="button" onclick="removeSelectedImage(${index})" class="absolute top-1 right-1 bg-black/60 text-white w-5 h-5 rounded-full flex items-center justify-center text-[9px]">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          `;
+          previewContainer.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeSelectedImage(index) {
+      selectedImagesBase64.splice(index, 1);
+      const previewContainer = document.getElementById('imagePreviewContainer');
+      previewContainer.children[index]?.remove();
+      if (selectedImagesBase64.length === 0) {
+        previewContainer.classList.add('hidden');
+      }
+    }
+
+    function submitNewPost(e) {
+      e.preventDefault();
+      const author = document.getElementById('postAuthor').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      if (!author || !content) return;
+
+      localStorage.setItem('lastNewsAuthor', author);
+
+      const submitBtn = document.getElementById('submitPostBtn');
+      submitBtn.disabled = true;
+
+      const progress = document.getElementById('uploadProgress');
+      progress.classList.remove('hidden');
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+
+      progressBar.style.width = '45%';
+      progressText.innerText = selectedImagesBase64.length > 0 
+        ? `กำลังอัปโหลด ${selectedImagesBase64.length} ภาพสู่ Google Drive...`
+        : 'กำลังบันทึกลง Google Sheet...';
+
+      const postPayload = {
+        action: 'createPost',
+        author: author,
+        content: content,
+        images: selectedImagesBase64
+      };
+
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(() => {
+            progressBar.style.width = '100%';
+            progressText.innerText = 'บันทึกสำเร็จ!';
+            setTimeout(() => {
+              closePostModal();
+              loadPosts();
+            }, 600);
+          })
+          .withFailureHandler(err => {
+            alert('เกิดข้อผิดพลาดในการบันทึก: ' + err);
+            submitBtn.disabled = false;
+            progress.classList.add('hidden');
+          })
+          .createPost(postPayload);
+      } else {
+        fetch(EXEC_URL, {
+          method: 'POST',
+          body: JSON.stringify(postPayload)
+        })
+        .then(res => res.json())
+        .then(() => {
+          progressBar.style.width = '100%';
+          setTimeout(() => {
+            closePostModal();
+            loadPosts();
+          }, 600);
+        })
+        .catch(err => {
+          alert('เกิดข้อผิดพลาด: ' + err);
+          submitBtn.disabled = false;
+          progress.classList.add('hidden');
+        });
+      }
+    }
+
+    function openLightbox(url) {
+      const lightbox = document.getElementById('imageLightbox');
+      document.getElementById('lightboxImage').src = url;
+      lightbox.classList.remove('hidden');
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target && e.target.id === 'lightboxImage') return;
+      document.getElementById('imageLightbox').classList.add('hidden');
+    }
+
+    function sharePost(postId) {
+      const url = window.location.href.split('#')[0] + `#post-${postId}`;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('คัดลอกลิงก์โพสต์แล้ว');
+      });
+    }
+
+    function linkify(text) {
+      const urlPattern = /(\b(https?|ftp|file):\/\/[-A-Z0-9+&@#\/%?=~_|!:,.;]*[-A-Z0-9+&@#\/%=~_|])/ig;
+      return text.replace(urlPattern, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:text-emerald-700 underline font-medium break-all">$1 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>');
+    }
+
+    function escapeHtml(string) {
+      if (!string) return '';
+      return String(string)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getAvatarBgClass(name) {
+      const colors = [
+        'bg-emerald-600', 'bg-teal-600', 'bg-cyan-600', 
+        'bg-blue-600', 'bg-indigo-600', 'bg-violet-600', 
+        'bg-rose-600', 'bg-amber-600'
+      ];
+      if (!name) return colors[0];
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return colors[Math.abs(hash) % colors.length];
+    }
+
+    
+    let aiChatHistory = [];
+    let isAiLoading = false;
+
+    function toggleAiChat(forceOpen) {
+      const chatWin = document.getElementById('aiChatWindow');
+      if (!chatWin) return;
+      if (forceOpen === true) {
+        chatWin.classList.remove('hidden');
+      } else {
+        chatWin.classList.toggle('hidden');
+      }
+      if (!chatWin.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('aiChatInput')?.focus(), 100);
+      }
+    }
+
+    function clearAiChat() {
+      aiChatHistory = [];
+      const container = document.getElementById('aiChatMessages');
+      if (container) {
+        container.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xs flex-shrink-0 shadow-sm mt-0.5">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm p-3 text-xs text-slate-700 shadow-sm max-w-[85%] leading-relaxed">
+              สวัสดีครับ! ผมคือ <strong>ผู้ช่วย AI กลุ่มงาน (Gemini)</strong> ประจำกลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา<br>
+              สามารถช่วยตอบคำถาม ร่างข่าวประชาสัมพันธ์ หรือสรุปแนวทางงานสาธารณสุขได้เลยครับ 🌸
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function sendQuickAiPrompt(text) {
+      const input = document.getElementById('aiChatInput');
+      if (input) {
+        input.value = text;
+        submitAiChat(new Event('submit'));
+      }
+    }
+
+    function submitAiChat(e) {
+      e.preventDefault();
+      if (isAiLoading) return;
+
+      const input = document.getElementById('aiChatInput');
+      const text = (input.value || '').trim();
+      if (!text) return;
+
+      input.value = '';
+      appendAiMessage('user', text);
+      aiChatHistory.push({ role: 'user', content: text });
+
+      // จำกัดประวัติส่งล่าสุด 10 ข้อความเพื่อความเร็ว
+      const recentHistory = aiChatHistory.slice(-10);
+      const modelId = document.getElementById('aiModelSelect')?.value || 'gemini-3.1-flash-lite';
+
+      setAiLoading(true);
+
+      const handleSuccess = (res) => {
+        setAiLoading(false);
+        const replyText = (res && res.reply) ? res.reply : 'ขออภัยครับ ไม่ได้รับข้อความตอบกลับ';
+        aiChatHistory.push({ role: 'assistant', content: replyText });
+        appendAiMessage('assistant', replyText);
+      };
+
+      const handleError = (err) => {
+        setAiLoading(false);
+        const errStr = String(err || '');
+        if (errStr.includes('NEED_GEMINI_KEY')) {
+          appendAiMessage('error', 'ยังไม่ได้ตั้งค่า Gemini API Key — กดปุ่มรูปกุญแจ 🔑 ด้านบนเพื่อวาง Key จาก Google AI Studio ได้เลยครับ');
+        } else {
+          appendAiMessage('error', 'ไม่สามารถเชื่อมต่อ Gemini AI ได้: ' + errStr);
+        }
+      };
+
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(handleSuccess)
+          .withFailureHandler(handleError)
+          .askKkphoAi(recentHistory, modelId);
+      } else {
+        fetch(EXEC_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'askAi', messages: recentHistory, model: modelId })
+        })
+        .then(r => r.json())
+        .then(res => {
+          if (res.success) handleSuccess(res.data);
+          else handleError(res.error);
+        })
+        .catch(handleError);
+      }
+    }
+
+    function setAiLoading(loading) {
+      isAiLoading = loading;
+      const sendBtn = document.getElementById('aiSendBtn');
+      const typingEl = document.getElementById('aiTypingIndicator');
+      if (sendBtn) sendBtn.disabled = loading;
+      if (typingEl) {
+        if (loading) typingEl.classList.remove('hidden');
+        else typingEl.classList.add('hidden');
+      }
+      const container = document.getElementById('aiChatMessages');
+      if (container) container.scrollTop = container.scrollHeight;
+    }
+
+    function formatAiMarkdown(text) {
+      let safe = escapeHtml(text || '');
+      
+      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-pink-950">$1</strong>');
+      
+      safe = safe.replace(/`([^`]+)`/g, '<code class="bg-pink-50 text-pink-700 px-1 py-0.5 rounded text-[11px]">$1</code>');
+      
+      safe = safe.replace(/\n/g, '<br>');
+      return safe;
+    }
+
+    function appendAiMessage(role, content) {
+      const container = document.getElementById('aiChatMessages');
+      if (!container) return;
+
+      const wrapper = document.createElement('div');
+      if (role === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+          <div class="bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs shadow-sm max-w-[85%] leading-relaxed break-words">
+            ${escapeHtml(content).replace(/\n/g, '<br>')}
+          </div>
+        `;
+      } else if (role === 'error') {
+        wrapper.className = 'flex items-start gap-2';
+        wrapper.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 text-xs max-w-[90%] leading-relaxed">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i> ${escapeHtml(content)}
+          </div>
+        `;
+      } else {
+        const msgId = 'ai-msg-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        wrapper.className = 'flex items-start gap-2.5';
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xs flex-shrink-0 shadow-sm mt-0.5">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="space-y-1.5 max-w-[85%]">
+            <div id="${msgId}" class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm p-3 text-xs text-slate-700 shadow-sm leading-relaxed break-words">
+              ${formatAiMarkdown(content)}
+            </div>
+            <div class="flex items-center gap-1.5 pl-1">
+              <button type="button" onclick="copyAiText('${msgId}')" class="text-[10px] text-slate-400 hover:text-pink-600 bg-white/80 px-2 py-0.5 rounded-md border border-pink-100 transition">
+                <i class="fa-regular fa-copy mr-0.5"></i> คัดลอก
+              </button>
+              <button type="button" onclick="useAiTextForPost('${msgId}')" class="text-[10px] text-pink-600 hover:text-pink-800 bg-pink-50 hover:bg-pink-100 px-2 py-0.5 rounded-md border border-pink-200/70 transition font-medium">
+                <i class="fa-solid fa-pen-to-square mr-0.5"></i> นำไปโพสต์ข่าว
+              </button>
+            </div>
+          </div>
+        `;
+        
+        wrapper.dataset.rawText = content;
+      }
+
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function copyAiText(msgId) {
+      const el = document.getElementById(msgId);
+      const raw = el?.closest('[data-raw-text]')?.dataset.rawText || el?.innerText || '';
+      navigator.clipboard.writeText(raw).then(() => {
+        alert('คัดลอกคำตอบของ AI เรียบร้อยแล้ว');
+      });
+    }
+
+    function useAiTextForPost(msgId) {
+      const el = document.getElementById(msgId);
+      const raw = el?.closest('[data-raw-text]')?.dataset.rawText || el?.innerText || '';
+      toggleAiChat(false);
+      openPostModal();
+      const textarea = document.getElementById('postContent');
+      if (textarea) textarea.value = raw;
+    }
+
+    function promptSetGeminiKey() {
+      const key = prompt('วาง Gemini API Key จาก Google AI Studio (aistudio.google.com):');
+      if (!key || !key.trim()) return;
+      if ((false && typeof google !== 'undefined' && google.script && google.script.run) /* เวอร์ชันไฟล์เดียว: ใช้ fetch ผ่าน EXEC_URL เสมอ */) {
+        google.script.run
+          .withSuccessHandler(() => {
+            alert('บันทึก Gemini API Key สำเร็จ! พร้อมใช้งานแชท AI แล้วครับ');
+          })
+          .withFailureHandler((err) => {
+            alert('บันทึกไม่สำเร็จ: ' + err);
+          })
+          .saveGeminiApiKey(key.trim());
+      } else {
+        fetch(EXEC_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'saveGeminiApiKey', key: key.trim() })
+        })
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) alert('บันทึก Gemini API Key สำเร็จ! พร้อมใช้งานแชท AI แล้วครับ');
+          else alert('บันทึกไม่สำเร็จ: ' + ((res && res.error) || 'เซิร์ฟเวอร์ไม่รองรับ action นี้'));
+        })
+        .catch(err => alert('บันทึกไม่สำเร็จ (ตรวจสอบสิทธิ์ Deploy เป็น Anyone): ' + err));
+      }
+    }
+
+    /* ================= ระบบแท็บเมนูหลัก (ตามเมนู Google Sites กลุ่มงาน) =================
+       วิธีเปลี่ยนเมื่อ Google Sites เผยแพร่แล้ว (ได้ลิงก์ sites.google.com/view/xxx):
+       เปลี่ยน SITES_BASE เป็น 'https://sites.google.com/view/xxx/'
+       และเปลี่ยน url ในแต่ละแท็บเป็น slug หน้าตามชื่อลิงก์จริง (หรือใช้ /d/ ต่อก็ได้ถ้ายังเข้าถึงได้) */
+    var SITES_BASE = 'https://sites.google.com/view/staff-nonsilapcu/';
+
+    /* หมายเหตุ: หน้าเว็บ Google Sites ห้ามฝังใน iframe (X-Frame-Options: DENY)
+       แท็บส่วนใหญ่จึงชี้ตรงไปยัง URL ระบบจริง (Apps Script / Drive Folder View) ที่ฝังได้
+       ส่วนหน้าที่เป็นของ Sites เอง (noEmbed: true) จะเปิดในแท็บใหม่แทน */
+    var MAIN_TABS = [
+      { name: 'HOME', icon: 'fa-house', home: true },
+      { name: 'แดชบอร์ดงานบริการด้านปฐมภูมิและองค์รวม', icon: 'fa-chart-pie', url: 'https://script.google.com/macros/s/AKfycbw-5V8I00cKCknUdMsW9W3L1eW4dWfLcQ-4rr9by29do5V5onRFOIi4kEhbOfe6w-tc/exec' },
+      { name: 'แดชบอร์ดความพึงพอใจการบริการ', icon: 'fa-face-smile', url: 'https://script.google.com/macros/s/AKfycbz6gRdJ0bhifUmSCDsWoknUC9Tp0tZSfyu_9WvwXSUkhnfoeHI2Mx8P2XHH5lwzyok9ew/exec?p=dashboard' },
+      { name: 'ระบบการส่งเคลม บริการฝากครรภ์และวางแผนครอบครัว', icon: 'fa-file-invoice', url: 'https://script.google.com/macros/s/AKfycbzCFI_OCKC3ZfMStaf2tpa5a8BSPNx93gidiwBA5SivXG5VnS_xbZkshMg2W4vtMyir/exec' },
+      { name: 'ทะเบียนข้อมูลรวม', icon: 'fa-database', url: 'https://script.google.com/macros/s/AKfycbzRSwU8_xZxUghGF86TdJ6ECsIIrCY9OEno064DpRN1_ySNmWB0V0PEIM2YKowoIsgmAQ/exec' },
+      { name: 'Telemed', icon: 'fa-video', url: 'https://script.google.com/macros/s/AKfycbyq4lrNT5KcS7VepddoPUFgF5cNybboRr2aHJYynsqp99XNplIsd1GyfKxu2D5qUlWxfQ/exec' },
+      { name: 'ทะเบียนวางแผนครอบครัว', icon: 'fa-users', noEmbed: true, url: SITES_BASE + 'ทะเบยนวางแผนครอบครว' },
+      { name: 'SMART ANC (ทะเบียนคลินิกฝากครรภ์)', icon: 'fa-baby', url: 'https://script.google.com/macros/s/AKfycbzkEzbBWZSEkBJvNaiZ0qcbzDr1a2UUlQ_JCPnAbQ5T-n_iWqGICYsdt07k68ZcTWPzKg/exec' },
+      { name: 'SMART ANC (ประเมินความพึงพอใจ)', icon: 'fa-clipboard-check', url: 'https://script.google.com/macros/s/AKfycbzv0kgbHmJfwjN15HSSozY3cEiffhOKPngscCizrtoA29gTesx3nBJS6sL27OtpBL5Q/exec?tab=dashboard' },
+      { name: 'Smart HI CI Nonsila', icon: 'fa-house-medical', url: 'https://script.google.com/macros/s/AKfycby__HjEtxKOn41SzmXTINm3YqfUao7yv7OCELnRWCNS7IPWBs-UwWXdMspXZC3Ae1Hg/exec' },
+      { name: 'SRRT EBS Command Center', icon: 'fa-tower-broadcast', noEmbed: true, url: SITES_BASE + 'srrt-ebs-command-center' },
+      { name: 'Epi-Triage Alert', icon: 'fa-triangle-exclamation', url: 'https://script.google.com/macros/s/AKfycbxAai3LOMca4PJ6EaYISYd5O0cc93VWKUlK5u-55LlknZ_yG3FumDo4ITmjxhod98sH/exec' },
+      { name: 'แดชบอร์ดขยะมูลฝอยและขยะติดเชื้อ', icon: 'fa-trash-can', url: 'https://script.google.com/macros/s/AKfycbyLVmuK_oGQIxVovn2AV7O8aJeCVU7Jog6XvgngQSvAZQAeQG8qTr6KeqHe0ykjYnu1kg/exec' },
+      { name: 'ACTION PLAN ปีงบประมาณ 2570', icon: 'fa-bullseye', url: 'https://drive.google.com/embeddedfolderview?id=1mei7vQO2dSeaoUlerub4HRUUAsJJ_-PR#list' },
+      { name: 'คำสั่งต่าง ๆ', icon: 'fa-gavel', url: 'https://drive.google.com/embeddedfolderview?id=1lgmfyajwLrOOV8PhskZOfiN_tm-nz5tQ#list' },
+      { name: 'ระเบียบปฎิบัติ', icon: 'fa-book', url: 'https://drive.google.com/embeddedfolderview?id=1GbyR4S7he31z0x5iSnBn9Es3UAgVEqUk#list' },
+      { name: 'สอน.บัดดี้', icon: 'fa-user-doctor', noEmbed: true, url: SITES_BASE + 'สอน-บดด' }
+    ];
+
+    var currentTabIndex = 0;
+
+    function buildTabBar() {
+      const bar = document.getElementById('tabBarInner');
+      if (!bar) return;
+      bar.innerHTML = MAIN_TABS.map((t, i) => `
+        <button type="button" onclick="switchTab(${i})" id="tab-btn-${i}" title="${escapeHtml(t.name)}"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition border ${i === currentTabIndex ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white border-transparent shadow-sm' : 'bg-white text-pink-700 border-pink-200 hover:bg-pink-50'}">
+          <i class="fa-solid ${t.icon} text-[10px]"></i>
+          <span>${escapeHtml(t.name)}</span>
+        </button>`).join('');
+      // ให้แถบแท็บแนบสนิทใต้ header เสมอ ตามความสูงจริงของ header
+      const syncTabBarTop = () => {
+        const hdr = document.querySelector('header');
+        const nav = document.getElementById('tabBar');
+        if (hdr && nav) nav.style.top = (hdr.offsetHeight - 1) + 'px';
+      };
+      syncTabBarTop();
+      window.addEventListener('resize', syncTabBarTop);
+      setTimeout(syncTabBarTop, 500);
+    }
+
+    function switchTab(index) {
+      const tab = MAIN_TABS[index];
+
+      // หน้าที่เป็น Google Sites (ห้ามฝัง iframe) -> เปิดในแท็บใหม่แทน แล้วคงมุมมองเดิมไว้
+      if (tab.noEmbed) {
+        window.open(tab.url, '_blank', 'noopener');
+        buildTabBar(); // รีเซ็ตปุ่ม active กลับเป็นหน้าที่กำลังแสดงอยู่
+        return;
+      }
+
+      currentTabIndex = index;
+      const main = document.querySelector('main');
+      const panel = document.getElementById('tabPanel');
+      const frame = document.getElementById('tabFrame');
+
+      // อัปเดตปุ่ม active
+      MAIN_TABS.forEach((t, i) => {
+        const btn = document.getElementById('tab-btn-' + i);
+        if (!btn) return;
+        if (i === index) {
+          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition border bg-gradient-to-r from-pink-500 to-rose-500 text-white border-transparent shadow-sm';
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition border bg-white text-pink-700 border-pink-200 hover:bg-pink-50';
+        }
+      });
+
+      if (tab.home) {
+        panel.classList.add('hidden');
+        frame.src = 'about:blank'; // ปลดโหลดเว็บในแท็บออกเมื่อกลับ HOME
+        frame.removeAttribute('data-src');
+        main.classList.remove('hidden');
+        document.getElementById('postCountBadge') && loadPosts();
+      } else {
+        main.classList.add('hidden');
+        panel.classList.remove('hidden');
+        document.getElementById('tabPanelTitle').innerText = tab.name;
+        document.getElementById('tabPanelIcon').className = 'fa-solid ' + tab.icon + ' text-pink-500';
+        document.getElementById('tabOpenNew').href = tab.url;
+        if (frame.getAttribute('data-src') !== tab.url) {
+          frame.src = tab.url;
+          frame.setAttribute('data-src', tab.url);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function reloadTabFrame() {
+      const frame = document.getElementById('tabFrame');
+      const icon = document.getElementById('tabReloadIcon');
+      icon.classList.add('animate-spin');
+      frame.src = frame.getAttribute('data-src') || MAIN_TABS[currentTabIndex].url;
+      setTimeout(() => icon.classList.remove('animate-spin'), 1200);
+    }
+
+    document.addEventListener('DOMContentLoaded', buildTabBar);
+  </script>
+
+  
+  
+  <button type="button" onclick="toggleAiChat()" title="คุยกับผู้ช่วย AI กลุ่มงาน (Gemini)" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 hover:from-pink-600 hover:to-fuchsia-700 text-white rounded-full shadow-lg shadow-pink-500/30 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 border border-white/25">
+    <i class="fa-solid fa-wand-magic-sparkles text-base animate-pulse"></i>
+    <span class="text-xs sm:text-sm font-semibold">ผู้ช่วย AI</span>
+  </button>
+
+  
+  <div id="aiChatWindow" class="hidden fixed bottom-20 right-3 left-3 sm:left-auto sm:right-6 sm:w-[410px] h-[520px] max-h-[75vh] z-50 bg-white rounded-3xl shadow-2xl border border-pink-200 flex flex-col overflow-hidden">
+    
+    <div class="px-4 py-3 bg-gradient-to-r from-pink-600 via-rose-500 to-fuchsia-600 text-white flex items-center justify-between flex-shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-base flex-shrink-0 border border-white/20">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold leading-tight truncate">ผู้ช่วย AI กลุ่มงาน (Gemini)</h3>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+            <select id="aiModelSelect" class="bg-white/15 text-white text-[10px] rounded-md px-1.5 py-0.5 border border-white/20 focus:outline-none cursor-pointer">
+              <option value="gemini-3.1-flash-lite" class="text-slate-800">gemini-3.1-flash-lite (เร็ว/แนะนำ)</option>
+              <option value="gemini-3-flash-preview" class="text-slate-800">gemini-3-flash-preview</option>
+              <option value="gemini-3.8-flash" class="text-slate-800">gemini-3.8-flash (ฉลาดมาก)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 flex-shrink-0">
+        <button type="button" onclick="promptSetGeminiKey()" title="ตั้งค่า Gemini API Key" class="w-8 h-8 rounded-xl hover:bg-white/20 flex items-center justify-center text-white/90 transition text-xs">
+          <i class="fa-solid fa-key"></i>
+        </button>
+        <button type="button" onclick="clearAiChat()" title="ล้างการสนทนา" class="w-8 h-8 rounded-xl hover:bg-white/20 flex items-center justify-center text-white/90 transition text-xs">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button type="button" onclick="toggleAiChat(false)" title="ปิดหน้าต่าง" class="w-8 h-8 rounded-xl hover:bg-white/20 flex items-center justify-center text-white transition text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="px-3 py-2 bg-pink-50/70 border-b border-pink-100 flex items-center gap-1.5 overflow-x-auto custom-scrollbar flex-shrink-0">
+      <button type="button" onclick="sendQuickAiPrompt('ช่วยร่างข่าวประชาสัมพันธ์กิจกรรมลงพื้นที่ของกลุ่มงานบริการด้านปฐมภูมิ รพ.โนนศิลา ให้น่าสนใจและเป็นทางการ')" class="text-[11px] bg-white hover:bg-pink-100 text-pink-700 border border-pink-200/80 px-2.5 py-1 rounded-full whitespace-nowrap transition flex-shrink-0">
+        📝 ร่างข่าวกิจกรรม
+      </button>
+      <button type="button" onclick="sendQuickAiPrompt('ช่วยแนะนำแนวทางจัดกิจกรรมส่งเสริมสุขภาพในชุมชนสำหรับผู้สูงอายุ')" class="text-[11px] bg-white hover:bg-pink-100 text-pink-700 border border-pink-200/80 px-2.5 py-1 rounded-full whitespace-nowrap transition flex-shrink-0">
+        💡 ไอเดียส่งเสริมสุขภาพ
+      </button>
+      <button type="button" onclick="sendQuickAiPrompt('สรุปบทบาทหน้าที่หลักของงานบริการด้านปฐมภูมิและองค์รวม')" class="text-[11px] bg-white hover:bg-pink-100 text-pink-700 border border-pink-200/80 px-2.5 py-1 rounded-full whitespace-nowrap transition flex-shrink-0">
+        📋 แนวทางงานปฐมภูมิ
+      </button>
+    </div>
+
+    
+    <div id="aiChatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-pink-50/30 custom-scrollbar">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-xs flex-shrink-0 shadow-sm mt-0.5">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="bg-white border border-pink-100 rounded-2xl rounded-tl-sm p-3 text-xs text-slate-700 shadow-sm max-w-[85%] leading-relaxed">
+          สวัสดีครับ! ผมคือ <strong>ผู้ช่วย AI กลุ่มงาน (Gemini)</strong> ประจำกลุ่มงานบริการด้านปฐมภูมิและองค์รวม รพ.โนนศิลา<br>
+          สามารถช่วยตอบคำถาม ร่างข่าวประชาสัมพันธ์ หรือสรุปแนวทางงานสาธารณสุขได้เลยครับ 🌸
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="aiTypingIndicator" class="hidden px-4 py-1.5 bg-pink-50/40 text-[11px] text-pink-600 flex items-center gap-2 border-t border-pink-100/60 flex-shrink-0">
+      <i class="fa-solid fa-circle-notch animate-spin"></i>
+      <span>Gemini AI กำลังพิมพ์คำตอบ...</span>
+    </div>
+
+    
+    <form onsubmit="submitAiChat(event)" class="p-3 bg-white border-t border-pink-100 flex items-center gap-2 flex-shrink-0">
+      <input type="text" id="aiChatInput" required="" placeholder="พิมพ์คำถามหรือสั่งร่างข่าวกับ AI..." class="flex-1 px-3.5 py-2 bg-pink-50/50 border border-pink-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:bg-white transition">
+      <button type="submit" id="aiSendBtn" class="w-9 h-9 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 disabled:opacity-50 text-white rounded-xl flex items-center justify-center shadow-sm transition flex-shrink-0">
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+      </button>
+    </form>
+  </div>
+
+
+</body></html>
