@@ -196,9 +196,16 @@
         </div>
       </div>
 
-      <!-- mobile horizontal tab bar -->
+      <!-- mobile menu trigger -->
       <div class="lg:hidden max-w-[1240px] mx-auto mt-2">
-        <div id="tabBarInner" class="glass rounded-2xl px-2 py-1.5 flex gap-1.5 overflow-x-auto no-bar"></div>
+        <button id="mobileMenuBtn" onclick="openMobileMenu()" class="glass w-full rounded-2xl px-3 py-2 flex items-center gap-2.5 text-left active:scale-[0.99] transition">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500 to-fuchsia-600 text-white flex items-center justify-center text-xs flex-shrink-0 shadow-md shadow-pink-500/30"><i class="fa-solid fa-bars"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[10px] text-slate-500 dark:text-slate-400 leading-none mb-0.5">เมนูระบบงาน · 18 ระบบ</span>
+            <span id="mobileMenuLabel" class="block text-xs font-semibold truncate">หน้าข่าวสาร</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-pink-500 flex-shrink-0"></i>
+        </button>
       </div>
     </header>
 
@@ -210,28 +217,25 @@
         <!-- ===== Feed ===== -->
         <section>
           <!-- Composer: สร้างโพสต์ -->
-          <div id="composerBar" class="composer glass rounded-3xl p-3 sm:p-3.5 mb-4 flex items-center gap-3 cursor-pointer reveal">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white font-bold flex items-center justify-center text-sm shadow-md shadow-fuchsia-500/30 flex-shrink-0"><i class="fa-solid fa-pen-nib"></i></div>
-            <div class="flex-1 min-w-0 text-sm text-slate-500 dark:text-slate-400 truncate">อยากแชร์ข่าวหรือกิจกรรมอะไรวันนี้…</div>
-            <button class="btn-glow h-10 px-4 sm:px-5 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-pink-500/40 hover:scale-105 active:scale-95 transition flex items-center gap-2 flex-shrink-0">
-              <i class="fa-solid fa-plus"></i>สร้างโพสต์
+          <div id="composerBar" class="composer glass rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 mb-2.5 flex items-center gap-2.5 cursor-pointer reveal">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white font-bold flex items-center justify-center text-xs sm:text-sm shadow-md shadow-fuchsia-500/30 flex-shrink-0"><i class="fa-solid fa-pen-nib text-[11px] sm:text-sm"></i></div>
+            <div class="flex-1 min-w-0 text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">อยากแชร์ข่าวหรือกิจกรรมอะไรวันนี้…</div>
+            <button class="btn-glow h-8 sm:h-9 px-3 sm:px-5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500 text-white text-[11px] sm:text-sm font-semibold shadow-lg shadow-pink-500/40 hover:scale-105 active:scale-95 transition flex items-center gap-1.5 flex-shrink-0">
+              <i class="fa-solid fa-plus text-[10px]"></i>สร้างโพสต์
             </button>
           </div>
 
-          <div class="glass rounded-2xl px-4 py-3 mb-4 reveal">
+          <div class="glass rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 mb-3 reveal">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center shadow-lg shadow-pink-500/30"><i class="fa-solid fa-bullhorn"></i></div>
-                <div>
-                  <h2 class="font-kanit font-semibold text-base leading-tight">กระดานข่าวสาร</h2>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">ข่าวสารและกิจกรรมแบบเรียลไทม์</p>
-                </div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center text-sm shadow-lg shadow-pink-500/30"><i class="fa-solid fa-bullhorn text-xs"></i></div>
+                <h2 class="font-kanit font-semibold text-sm sm:text-base leading-tight">กระดานข่าวสาร <span class="hidden sm:inline text-[11px] font-normal text-slate-500 dark:text-slate-400">· เรียลไทม์</span></h2>
               </div>
               <span id="postCountBadge" class="text-[11px] font-semibold text-pink-600 dark:text-pink-300 bg-pink-500/10 border border-pink-400/30 rounded-full px-3 py-1">กำลังโหลด…</span>
             </div>
-            <div class="relative mt-3">
+            <div class="relative mt-2">
               <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-pink-400 text-xs"></i>
-              <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ค้นหาหัวข้อข่าว ผู้โพสต์..." class="glass-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-sm">
+              <input type="text" id="searchInput" oninput="handleSearch()" placeholder="ค้นหาหัวข้อข่าว ผู้โพสต์..." class="glass-input w-full rounded-2xl pl-10 pr-4 py-2 text-sm">
             </div>
           </div>
 
@@ -392,6 +396,18 @@
   <img id="lightboxImage" src="" alt="รูปภาพ" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl bg-white/5" onclick="event.stopPropagation()">
 </div>
 
+<!-- ===== ตารางเมนูระบบ (มือถือ) ===== -->
+<div id="mobileMenu" class="hidden fixed inset-0 z-[65] lg:hidden">
+  <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[6px]" onclick="closeMobileMenu()"></div>
+  <div class="absolute top-2 left-2 right-2 max-h-[80vh] overflow-y-auto no-bar glass rounded-3xl p-3" style="background:var(--glass-strong)">
+    <div class="flex items-center justify-between mb-2.5 px-1">
+      <div class="font-kanit font-bold text-sm"><i class="fa-solid fa-grip text-pink-500 mr-1.5"></i>เมนูระบบงาน · 18 ระบบ</div>
+      <button onclick="closeMobileMenu()" class="w-8 h-8 rounded-xl glass text-slate-500 dark:text-slate-300 hover:rotate-90 transition text-sm"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="mobileMenuGrid" class="grid grid-cols-4 gap-1.5"></div>
+  </div>
+</div>
+
 <div id="toastBox"></div>
 
 <!-- ===== ผู้ช่วย AI (Gemini) ===== -->
@@ -441,8 +457,8 @@
 </div>
 
 <!-- AI orb -->
-<button onclick="toggleAiChat()" class="ai-orb fixed bottom-5 right-4 z-40 h-14 px-5 rounded-full bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 text-white font-semibold text-sm shadow-2xl shadow-pink-500/50 flex items-center gap-2 hover:scale-105 active:scale-95 transition">
-  <i class="fa-solid fa-robot text-lg"></i><span class="hidden sm:inline">ผู้ช่วย AI</span>
+<button onclick="toggleAiChat()" title="ผู้ช่วย AI" class="ai-orb fixed bottom-3 right-3 sm:bottom-5 sm:right-4 z-40 h-11 w-11 sm:h-14 sm:w-auto sm:px-5 justify-center rounded-full bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 text-white font-semibold text-sm shadow-2xl shadow-pink-500/50 flex items-center gap-2 hover:scale-105 active:scale-95 transition">
+  <i class="fa-solid fa-robot text-base sm:text-lg"></i><span class="hidden sm:inline">ผู้ช่วย AI</span>
 </button>
 
 <script>
@@ -506,9 +522,11 @@
   /* ---------- เลือกเมนู: แสดงระบบในหน้านี้เลย ---------- */
   function shortName(n){ return n.length > 30 ? n.slice(0,29) + '…' : n; }
   function markActive(i){
-    document.querySelectorAll('#sideNav button, #tabBarInner button').forEach(function(x){
+    document.querySelectorAll('#sideNav button, #mobileMenuGrid button').forEach(function(x){
       x.classList.toggle('active', +x.dataset.i === i);
     });
+    var lbl = document.getElementById('mobileMenuLabel');
+    if (lbl) lbl.innerText = i === 0 ? 'หน้าข่าวสาร' : shortName(MAIN_TABS[i] ? MAIN_TABS[i].name : '');
   }
   function showHome(){
     document.getElementById('embedView').classList.add('hidden');
@@ -558,16 +576,27 @@
     });
   }
 
-  /* ---------- horizontal tabs (mobile) ---------- */
-  function buildTabBar(){
-    var inner = document.getElementById('tabBarInner');
-    inner.innerHTML = MAIN_TABS.map(function(t,i){
-      return '<button data-i="'+i+'" class="tab-btn flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-pink-500/10 flex items-center gap-1.5'+(i===0?' active':'')+'">'+
-        '<i class="fa-solid '+t.icon+' text-[11px]"></i><span class="whitespace-nowrap">'+escapeHtml(t.name)+'</span></button>';
+  /* ---------- ตารางเมนูระบบ (มือถือ) ---------- */
+  function buildMobileMenu(){
+    var grid = document.getElementById('mobileMenuGrid');
+    grid.innerHTML = MAIN_TABS.map(function(t,i){
+      return '<button data-i="'+i+'" class="tab-btn flex flex-col items-center gap-1.5 p-2 rounded-2xl text-center hover:bg-pink-500/10 active:scale-95 transition'+(i===0?' active':'')+'">'+
+        '<span class="relative w-11 h-11 rounded-2xl bg-pink-500/10 text-pink-600 dark:text-pink-300 flex items-center justify-center text-base flex-shrink-0">'+
+          '<i class="fa-solid '+t.icon+'"></i>'+(t.noEmbed?'<i class="fa-solid fa-arrow-up-right-from-square absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 text-white text-[7px] flex items-center justify-center"></i>':'')+
+        '</span>'+
+        '<span class="text-[9px] leading-tight text-slate-600 dark:text-slate-300 line-clamp-2">'+escapeHtml(t.name)+'</span></button>';
     }).join('');
-    inner.querySelectorAll('button').forEach(function(b){
-      b.onclick = function(){ selectTab(+b.dataset.i); };
+    grid.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ closeMobileMenu(); selectTab(+b.dataset.i); };
     });
+  }
+  function openMobileMenu(){
+    document.getElementById('mobileMenu').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu(){
+    document.getElementById('mobileMenu').classList.add('hidden');
+    document.body.style.overflow = '';
   }
 
   /* ---------- quick links ---------- */
@@ -1384,6 +1413,7 @@
   /* ---------- ESC ปิด modal/lightbox/embed ---------- */
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
+    if (!document.getElementById('mobileMenu').classList.contains('hidden')) { closeMobileMenu(); return; }
     if (!document.getElementById('imageLightbox').classList.contains('hidden')) { document.getElementById('imageLightbox').classList.add('hidden'); return; }
     if (!document.getElementById('manualModal').classList.contains('hidden')) { closeManualModal(); return; }
     if (document.getElementById('postModal').classList.contains('open')) { closePostModal(); return; }
@@ -1393,7 +1423,7 @@
 
   /* ---------- init ---------- */
   buildSideNav();
-  buildTabBar();
+  buildMobileMenu();
   buildQuickLinks();
   loadPosts();
   observeReveals();
