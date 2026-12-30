@@ -754,6 +754,7 @@
         '<button id="like-btn-' + pid + '" onclick="toggleLike(\'' + pid + '\')" title="กดถูกใจ" class="h-9 px-3.5 rounded-xl glass text-xs font-medium flex items-center gap-1.5 hover:scale-105 active:scale-95 transition ' + (liked ? 'text-rose-600 dark:text-rose-300' : 'text-pink-600 dark:text-pink-300') + '">' + likeBtnInner(liked, likeCountOf(post)) + '</button>' +
         '<button onclick="toggleComments(\'' + pid + '\')" title="แสดงความคิดเห็น" class="h-9 px-3.5 rounded-xl glass text-xs font-medium flex items-center gap-1.5 hover:scale-105 active:scale-95 transition text-slate-500 dark:text-slate-300"><i class="fa-regular fa-comment-dots"></i><span id="cmt-' + pid + '">' + realComments(post).length + '</span></button>' +
         '<button onclick="sharePost(\'' + pid + '\')" title="แชร์ข่าวนี้" class="h-9 px-3.5 rounded-xl glass text-xs font-medium flex items-center gap-1.5 hover:scale-105 active:scale-95 transition text-slate-500 dark:text-slate-300"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">แชร์</span></button>' +
+        '<button id="line-btn-' + pid + '" onclick="sendPostToLine(\'' + pid + '\', this)" title="ส่งข่าวนี้เข้ากลุ่มไลน์" class="h-9 px-3.5 rounded-xl glass text-xs font-medium flex items-center gap-1.5 hover:scale-105 active:scale-95 transition text-emerald-600 dark:text-emerald-300"><i class="fa-brands fa-line"></i><span class="hidden sm:inline">เข้าไลน์</span></button>' +
         '<span class="flex-1"></span>' +
         '<button onclick="deletePost(\'' + pid + '\')" title="ลบโพสต์นี้" class="h-9 px-3 rounded-xl text-rose-400 hover:text-rose-600 hover:bg-rose-500/15 active:scale-90 transition text-xs flex items-center gap-1.5"><i class="fa-solid fa-trash-can"></i><span class="hidden sm:inline">ลบ</span></button>' +
       '</div>' +
@@ -891,6 +892,23 @@
     } else {
       showModal({ iconHtml: '<i class="fa-solid fa-share-nodes"></i>', title: 'คัดลอกลิงก์นี้ไปแชร์ต่อ', msg: text + ' ' + url, okText: 'ตกลง', hideCancel: true });
     }
+  }
+
+  function sendPostToLine(postId, btn) {
+    var orig = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span class="hidden sm:inline">กำลังส่ง…</span>'; }
+    var restore = function(){ if (btn) { btn.disabled = false; btn.innerHTML = orig; } };
+    fetch(EXEC_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'sharePost', id: postId })
+    })
+      .then(function(res){ return res.json(); })
+      .then(function(res){
+        restore();
+        if (res && res.success) toast('ส่งเข้ากลุ่มไลน์เรียบร้อยแล้วครับ', 'fa-brands fa-line text-emerald-300');
+        else toast((res && res.error) ? ('ส่งไม่สำเร็จ: ' + res.error) : 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'fa-triangle-exclamation text-rose-300');
+      })
+      .catch(function(){ restore(); toast('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ กรุณาอีกครั้ง', 'fa-triangle-exclamation text-rose-300'); });
   }
 
   function deletePost(postId) {
